@@ -1,0 +1,22 @@
+[widget]
+name = "System Rings"
+author = "Pip's Nook"
+version = "1.0.0"
+description = "CPU, memory and battery as rings that fill up."
+size = [300, 150]
+refresh = 2
+providers = ["system"]
+
+[style]
+glass = true
+radius = 26
+
+[placement]
+anchor = "bottom-right"
+margin = [48, 48]
+
+[[option]]
+key = "show_battery"
+label = "Show the battery"
+type = "toggle"
+default = true

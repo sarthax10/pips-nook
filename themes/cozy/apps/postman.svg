@@ -1,11 +1,18 @@
-<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-    <rect x="5" y="5" width="54" height="54" rx="15" fill="#E7783F"/>
-    <path d="M5 40 L59 40 L59 44 Q59 59 44 59 L20 59 Q5 59 5 44 Z" fill="#BD5524" opacity=".55"/>
-    <path d="M12 9 Q32 6 52 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".35"/>
-    <rect x="5" y="5" width="54" height="54" rx="15" fill="none" stroke="#33261E" stroke-width="3"/>
-    
-    <ellipse cx="32" cy="33" rx="21" ry="9" fill="none" stroke="#FBF3E2" stroke-width="2.4" opacity=".7" transform="rotate(-24 32 33)"/>
-    <rect x="17" y="22" width="30" height="21" rx="3.5" fill="#FBF3E2" stroke="#33261E" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-    <path d="M18.5 24 L32 34 L45.5 24" fill="none" stroke="#33261E" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
-    <path d="M18.5 41.5 L28 33.2 M45.5 41.5 L36 33.2" stroke="#33261E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity=".5"/>
-    <circle cx="50.5" cy="23" r="3" fill="#D9A441" stroke="#33261E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- Postman, redrawn: a little rocket on its orbit -->
+  <rect x="5" y="5" width="54" height="54" rx="15" fill="#E7783F"/>
+  <path d="M5 40 L59 40 L59 44 Q59 59 44 59 L20 59 Q5 59 5 44 Z" fill="#BD5524" opacity=".55"/>
+  <path d="M12 9 Q32 6 52 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".35"/>
+  <rect x="5" y="5" width="54" height="54" rx="15" fill="none" stroke="#33261E" stroke-width="3"/>
+  <ellipse cx="32" cy="33" rx="22" ry="8.5" fill="none" stroke="#FBF3E2" stroke-width="2.4" stroke-dasharray="6 4" opacity=".75" transform="rotate(-32 32 33)"/>
+  <g transform="rotate(40 32 32)" stroke="#33261E" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M29 41 Q32 51 35 41 Z" fill="#D9A441" stroke-width="2"/>
+    <path d="M27.4 33 L21.5 41.5 L27.6 40.6 Z" fill="#D9A441" stroke-width="2.2"/>
+    <path d="M36.6 33 L42.5 41.5 L36.4 40.6 Z" fill="#D9A441" stroke-width="2.2"/>
+    <path d="M32 11 C38.5 17 39.6 28 37.2 41 L26.8 41 C24.4 28 25.5 17 32 11 Z" fill="#FBF3E2" stroke-width="2.6"/>
+    <path d="M32 11 C38.5 17 39.6 28 37.2 41 L32 41 Z" fill="#E9DABD" stroke="none"/>
+    <path d="M32 11 C38.5 17 39.6 28 37.2 41 L26.8 41 C24.4 28 25.5 17 32 11 Z" fill="none" stroke-width="2.6"/>
+    <circle cx="32" cy="25" r="3.8" fill="#A8C9D6" stroke-width="2.2"/>
+  </g>
+  <circle cx="49" cy="17" r="2.2" fill="#FBF3E2" stroke="#33261E" stroke-width="1.5"/>
+</svg>

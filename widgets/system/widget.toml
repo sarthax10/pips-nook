@@ -1,10 +1,22 @@
+[widget]
 name = "System"
-author = "Windowsill"
+author = "Pip's Nook"
+version = "1.0.0"
 description = "CPU, memory and battery at a glance."
-width = 250
-height = 150
+size = [250, 150]
 refresh = 2
+providers = ["system"]
+
+[style]
 glass = true
 radius = 24
+
+[placement]
 anchor = "top-right"
 margin = [48, 240]
+
+[[option]]
+key = "show_battery"
+label = "Show the battery"
+type = "toggle"
+default = true

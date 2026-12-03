@@ -1,0 +1,27 @@
+[widget]
+name = "Greeting"
+author = "Pip's Nook"
+version = "1.0.0"
+description = "Good morning, good evening… with your name and the date."
+size = [400, 124]
+refresh = 30
+providers = ["time"]
+
+[style]
+glass = false
+
+[placement]
+anchor = "top-left"
+margin = [64, 64]
+
+[[option]]
+key = "name"
+label = "Your name"
+type = "text"
+default = "friend"
+
+[[option]]
+key = "show_date"
+label = "Show the date"
+type = "toggle"
+default = true

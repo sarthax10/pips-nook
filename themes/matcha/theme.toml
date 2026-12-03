@@ -1,0 +1,23 @@
+name = "Matcha"
+author = "Pip's Nook"
+description = "Soft greens and oat milk. Calm, leafy, a little earthy."
+
+[colors]
+ink = "#2F3A2A"
+cream = "#F2F4E6"
+accent = "#8EA47A"
+glass = "#E3EBD2"
+leaf = "#5E7552"
+
+[fonts]
+display = "Patrick Hand"
+ui = "Nunito"
+
+[dock]
+icon_size = 52
+magnify = 1.6
+radius = 26
+glass_opacity = 0.22
+blur = 7
+outline = 2.5
+stitch = true

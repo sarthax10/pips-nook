@@ -4,90 +4,110 @@ A widget is a folder with two files:
 
 ```text
 widgets\my-widget\
-├─ widget.toml    size, refresh rate, where it starts
+├─ widget.toml    what it is, its size, the data it needs, the options it offers
 └─ widget.svg     what it looks like, with {{placeholders}}
 ```
 
-Fastest start: `windowsill new-widget "My Widget"`, then edit the files and run `windowsill reload`.
+The quickest start is **Settings → Widgets → Make your own**, which creates the folder, switches the
+widget on and opens it. Edit `widget.svg` and save; the Nook picks up the change when it reloads
+(Settings applies it straight away, or right-click → Reload).
 
 ## widget.toml
 
 ```toml
+[widget]
 name = "My Widget"
 author = "you"
+version = "1.0.0"
 description = "What it shows."
-width = 260          # size of the card, in px at 100% scaling (match your SVG's width/height)
-height = 120
-refresh = 1          # seconds between updates (0.5 to 3600)
-glass = true         # draw the theme's frosted glass card behind your SVG
-radius = 24          # card corner roundness
-anchor = "top-left"  # top-left, top-right, bottom-left, bottom-right or center
-margin = [48, 48]    # distance from that corner
+size = [260, 120]        # card size in px at 100% scaling; match the SVG's viewBox
+refresh = 1              # seconds between redraws (0.5 to 3600)
+providers = ["time"]     # data it uses: time, system, weather (see below)
+
+[style]
+glass = true             # draw the theme's frosted-glass card behind the SVG
+radius = 24
+
+[placement]
+anchor = "top-left"      # top-left, top-right, bottom-left, bottom-right, center
+margin = [48, 48]        # distance from that corner
+
+[[option]]               # settings people can change, shown in Settings → Widgets
+key = "show_date"
+label = "Show the date"
+type = "toggle"          # toggle, text, choice or color
+default = true
+help = "Optional hint shown under the control."
 ```
 
-Turn it on in `config.toml`:
+Option types:
 
-```toml
-[[widgets]]
-id = "my-widget"     # the folder name
-enabled = true
-```
+| `type` | Control | Value in the template |
+|---|---|---|
+| `toggle` | checkbox | `true` / `false` |
+| `text` | text box (60 characters max) | what was typed, safely escaped |
+| `choice` | drop-down of `choices = ["a", "b"]` | the chosen string |
+| `color` | colour picker | `#RRGGBB` |
 
 ## widget.svg
 
-Any SVG works. Windowsill swaps `{{name}}` for a live value every refresh, then redraws only if something changed.
-Keep `width`/`height`/`viewBox` the same as in `widget.toml`.
+Any SVG works. Every refresh the Nook fills in the placeholders and redraws, but only if the picture changed.
 
-### Time and date
+```xml
+<text font-family="{{font.display}}" fill="{{color.ink}}">{{time.hm}}</text>
+{{#if option.show_date}}
+  <text font-family="{{font.ui}}">{{date.long}}</text>
+{{else}}
+  <text>…</text>
+{{/if}}
+{{#unless weather.ok}}<text>No weather yet</text>{{/unless}}
+```
 
-| Placeholder | Example |
-|---|---|
-| `{{time.hm}}` | `9:41` |
-| `{{time.hm24}}` | `21:41` |
-| `{{time.ampm}}` | `PM` |
-| `{{time.seconds}}` | `07` |
-| `{{date.weekday}}` | `Thursday` |
-| `{{date.day}}` / `{{date.month}}` / `{{date.year}}` | `3` / `December` / `2026` |
-| `{{date.short}}` | `THU 3` |
-| `{{date.long}}` | `Thursday · 3 December` |
+`{{#if name}}` shows its contents when the value is set (not empty, `false` or `0`). Blocks can be nested.
+Unknown names render as nothing, so a typo can't break the widget.
 
-### System
-
-| Placeholder | Example |
-|---|---|
-| `{{sys.cpu}}` / `{{sys.ram}}` | `12` (percent) |
-| `{{sys.cpu_frac}}` / `{{sys.ram_frac}}` | `0.120`, handy for `transform="scale({{sys.cpu_frac}} 1)"` bars |
-| `{{sys.battery}}` | `84% ⚡` or `plugged in` |
-| `{{sys.battery_frac}}` | `0.840` |
-
-### Weather
-
-Needs `city` in `config.toml`. Fetched from Open-Meteo every 15 minutes, only while a widget uses it.
-
-| Placeholder | Example |
-|---|---|
-| `{{weather.city}}` | `Lisbon` |
-| `{{weather.temp}}` | `21°` |
-| `{{weather.desc}}` | `Partly cloudy` |
-| `{{weather.hilo}}` | `H 24°  L 15°` |
-| `{{weather.icon}}` | a drawn weather picture (64×64), in the theme's colours: put it inside a `<g transform="…">` |
-
-### Theme
-
-So one widget looks right in every theme:
+### Always available
 
 | Placeholder | |
 |---|---|
-| `{{color.ink}}` `{{color.cream}}` `{{color.accent}}` `{{color.glass}}` | the theme's colours (plus any extra colours the theme defines) |
+| `{{color.ink}}` `{{color.cream}}` `{{color.accent}}` `{{color.glass}}` | the theme's colours, plus any extra colours the theme defines |
 | `{{font.display}}` `{{font.ui}}` | the theme's fonts |
+| `{{option.<key>}}` | your options' values |
 
-## Rules that keep widgets safe and light
+### `time`
 
-- Widgets are pictures: no scripts, no network, no files. Windowsill fills in the blanks.
-- `widget.svg` must be under 512 KB. Unknown placeholders become empty text instead of breaking the widget.
-- Prefer fonts from the theme (`{{font.ui}}`). A font that isn't built in or in the theme makes Windowsill load the Windows font list, which costs a little memory.
+| Placeholder | Example |
+|---|---|
+| `{{time.hm}}` / `{{time.hm24}}` | `9:41` / `21:41` |
+| `{{time.ampm}}` / `{{time.seconds}}` | `PM` / `07` |
+| `{{date.weekday}}` `{{date.day}}` `{{date.month}}` `{{date.year}}` | `Thursday` `3` `December` `2026` |
+| `{{date.short}}` / `{{date.long}}` | `THU 3` / `Thursday · 3 December` |
+
+### `system`
+
+| Placeholder | Example |
+|---|---|
+| `{{system.cpu}}` / `{{system.memory}}` | `12` (percent) |
+| `{{system.cpu_frac}}` / `{{system.memory_frac}}` | `0.120`, for bars: `transform="scale({{system.cpu_frac}} 1)"` |
+| `{{system.battery}}` / `{{system.battery_frac}}` | `84% ⚡` or `plugged in` / `0.840` |
+
+### `weather`
+
+Uses the city from **Settings → Location**; nothing is fetched without one.
+
+| Placeholder | Example |
+|---|---|
+| `{{weather.ok}}` | `true` once a reading has arrived |
+| `{{weather.city}}` `{{weather.temp}}` `{{weather.desc}}` `{{weather.hilo}}` | `Lisbon` `21°` `Partly cloudy` `H 24°  L 15°` |
+| `{{weather.icon}}` | a drawn 64×64 weather picture in the theme's colours; place it with `<g transform="…">` |
+
+## Rules for shared widgets
+
+- SVG and TOML only. No scripts, no links to the web, no embedded files.
+- `widget.svg` under 512 KB.
+- Prefer the theme's fonts and colours so the widget suits every theme.
 
 ## Sharing
 
-Put your widget folder in this repo's `widgets/` and open a pull request, or share the folder: others add it with
-`windowsill install path\to\my-widget`.
+Open a pull request adding your folder under `widgets/`, with a screenshot. Others can also add your
+folder directly with **Settings → Widgets → Add a widget from a folder**.

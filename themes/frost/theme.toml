@@ -1,0 +1,23 @@
+name = "Frost"
+author = "Pip's Nook"
+description = "Cool winter blues, crisp corners and clear glass. No stitching."
+
+[colors]
+ink = "#2B3442"
+cream = "#F2F6FA"
+accent = "#7FA7C9"
+glass = "#E1EAF3"
+leaf = "#7FA7A0"
+
+[fonts]
+display = "Patrick Hand"
+ui = "Nunito"
+
+[dock]
+icon_size = 50
+magnify = 1.5
+radius = 18
+glass_opacity = 0.12
+blur = 10
+outline = 2.0
+stitch = false

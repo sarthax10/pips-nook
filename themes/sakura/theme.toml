@@ -1,0 +1,23 @@
+name = "Sakura"
+author = "Pip's Nook"
+description = "Cherry-blossom pink with rosy ink. Extra round and bouncy."
+
+[colors]
+ink = "#4A2F38"
+cream = "#FFF4F4"
+accent = "#F2A0B5"
+glass = "#FBE3E8"
+leaf = "#8EA47A"
+
+[fonts]
+display = "Patrick Hand"
+ui = "Nunito"
+
+[dock]
+icon_size = 54
+magnify = 1.7
+radius = 32
+glass_opacity = 0.25
+blur = 8
+outline = 2.5
+stitch = true

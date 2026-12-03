@@ -1,0 +1,26 @@
+[package]
+name = "pips-nook"
+description = "Pip's Nook: a cozy, open customization ecosystem for Windows."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+readme = "../../README.md"
+
+[[bin]]
+name = "pips-nook"
+path = "src/main.rs"
+
+[dependencies]
+nook-core.workspace = true
+nook-shell.workspace = true
+nook-settings.workspace = true
+windows.workspace = true
+
+[lints]
+workspace = true
+
+[build-dependencies]
+resvg.workspace = true
+winresource = "0.1"

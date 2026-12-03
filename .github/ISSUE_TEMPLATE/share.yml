@@ -1,0 +1,11 @@
+name: Share a widget or theme
+description: Show off something you made, or ask for help making it.
+labels: [showcase]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What is it?
+      description: A screenshot, and a link to the folder (or open a pull request adding it under widgets/ or themes/).
+    validations:
+      required: true

@@ -1,47 +1,45 @@
-# Contributing to Windowsill
+# Contributing to Pip's Nook
 
-Thanks for making Windows a little cozier! 🌱
+Thanks for helping make Windows a little cozier.
 
 ## Share a widget, theme, icon pack or cursor pack
 
-1. Fork this repo.
-2. Add your folder under `widgets/` or `themes/` (see [docs/widgets.md](docs/widgets.md) and [docs/themes.md](docs/themes.md)).
-3. Include a screenshot in your pull request.
-4. Only share artwork you made or are allowed to share, and include its licence if it isn't yours.
+1. Fork the repo and add your folder under `widgets/` or `themes/`
+   (guides: [widgets](docs/widgets.md), [themes, icons and cursors](docs/themes.md)).
+2. Open a pull request with a screenshot.
+3. Only share artwork you made or are allowed to share; include its licence if it isn't yours.
+   No personal information (names, emails, paths from your PC) in shared files.
 
-Content rules:
-- Widgets are SVG + TOML only. No scripts or embedded web content.
-- Keep files small: SVGs under 512 KB, cursor files under 1 MB.
-- No personal information (names, emails, paths from your PC) in shared files.
+CI checks that every widget has `widget.toml` and `widget.svg` (under 512 KB) and every theme has `theme.toml`.
 
 ## Code
 
 ```powershell
-cargo build --release
-.\dev.ps1          # quit the running copy, rebuild, restart
+cargo run -p pips-nook                # dock and widgets
+cargo run -p pips-nook -- settings    # settings app
+cargo test --workspace
+.\scripts\dev.ps1                     # rebuild and restart a running release build
 ```
 
-| File | What it does |
-|---|---|
-| `src/main.rs` | command line, single instance |
-| `src/shell.rs` | starts, reloads, quits everything; shared menus |
-| `src/dock.rs` | the dock |
-| `src/widgets.rs` | the desktop widgets |
-| `src/layered.rs` | see-through windows and the frosted glass |
-| `src/draw.rs` | drawing (tiny-skia + resvg) |
-| `src/data.rs` | time, system and weather values |
-| `src/theme.rs`, `src/config.rs`, `src/paths.rs` | themes, settings, folders |
-| `src/win.rs` | Windows: open windows, icons, taskbar |
-| `src/cursors.rs` | cursor packs |
-| `src/http.rs` | tiny HTTPS GET (WinHTTP) |
+Read [docs/architecture.md](docs/architecture.md) first; it's short.
 
-Ground rules:
-- **Stay light.** Redraw only when something changed; no timers that run when nothing happens; free every Windows handle you open.
-- **Stay private.** No telemetry. New network features must be off until the user turns them on, and documented in the README.
-- **Stay generic.** No paths, names or settings from your own PC in code or files.
-- **Always give the taskbar back.** Anything that hides it must restore it on quit or crash.
+### Conventions
 
-## Releasing (maintainers)
+- `cargo fmt --all` and `cargo clippy --workspace --all-targets -- -D warnings` must be clean (CI enforces both).
+- Every `unsafe` block gets a `// SAFETY:` comment. Wrap Windows handles in types that release them on `Drop`.
+- Only `nook-shell/src/platform` calls Windows for apps, icons, taskbar and capture. Keep Win32 out of the rest.
+- Comments say *why*, not *what*. Module docs (`//!`) say what a module is for.
+- User-facing text is plain and friendly: "Couldn't apply the cursors", not "Error 0x80004005".
 
-Bump `version` in `Cargo.toml`, then tag and push: `git tag v0.2.0 && git push --tags`.
-The release workflow builds the zip and attaches it to a GitHub release.
+### Ground rules
+
+- **Stay light.** Redraw only when something changed; no timers that tick while nothing happens.
+- **Stay private.** No telemetry. Network features are off until the user turns them on in the settings
+  app, and are listed in the README's privacy section.
+- **Stay generic.** Nothing specific to your PC in code or files.
+- **Always give the taskbar back.** Anything that hides it restores it on quit, sign-out and crash.
+
+## Releasing
+
+Bump `version` in the root `Cargo.toml`, add a `CHANGELOG.md` entry, then tag: `git tag v0.2.0 && git push --tags`.
+CI builds the zip and publishes the release.

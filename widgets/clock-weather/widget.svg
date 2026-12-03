@@ -1,18 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="360" height="172" viewBox="0 0 360 172">
-  <!-- time -->
-  <text x="26" y="88" font-family="{{font.display}}" font-size="76" fill="{{color.ink}}">{{time.hm}}</text>
+  <text x="26" y="88" font-family="{{font.display}}" font-size="76" fill="{{color.ink}}">{{#if option.clock_24h}}{{time.hm24}}{{else}}{{time.hm}}{{/if}}</text>
   <text x="28" y="118" font-family="{{font.ui}}" font-weight="800" font-size="15" fill="{{color.ink}}">{{date.long}}</text>
-  <!-- city -->
+  {{#if option.show_weather}}
   <g transform="translate(27 134)">
     <path d="M7 19 C5 16.5 1 13 1 8.5 A6 6 0 1 1 13 8.5 C13 13 9 16.5 7 19 Z" fill="{{color.accent}}" stroke="{{color.ink}}" stroke-width="2" stroke-linejoin="round"/>
     <circle cx="7" cy="8.3" r="2.2" fill="{{color.cream}}" stroke="{{color.ink}}" stroke-width="1.5"/>
     <text x="20" y="15" font-family="{{font.ui}}" font-weight="800" font-size="14" fill="{{color.ink}}" opacity=".8">{{weather.city}}</text>
   </g>
-  <!-- divider -->
   <path d="M222 24 L222 148" stroke="{{color.ink}}" stroke-width="2" stroke-dasharray="5 4" opacity=".4"/>
-  <!-- weather -->
   <g transform="translate(250 18) scale(1.05)">{{weather.icon}}</g>
   <text x="246" y="108" font-family="{{font.display}}" font-size="40" fill="{{color.ink}}">{{weather.temp}}</text>
   <text x="248" y="128" font-family="{{font.ui}}" font-weight="800" font-size="12.5" fill="{{color.ink}}" opacity=".8">{{weather.desc}}</text>
   <text x="248" y="148" font-family="{{font.ui}}" font-weight="800" font-size="12.5" fill="{{color.ink}}" opacity=".6">{{weather.hilo}}</text>
+  {{/if}}
 </svg>

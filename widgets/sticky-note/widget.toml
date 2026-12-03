@@ -1,0 +1,45 @@
+[widget]
+name = "Sticky Note"
+author = "Pip's Nook"
+version = "1.0.0"
+description = "A paper note for reminders. Write on it right here."
+size = [220, 200]
+refresh = 30
+providers = []
+
+[style]
+glass = false
+
+[placement]
+anchor = "top-left"
+margin = [48, 48]
+
+[[option]]
+key = "title"
+label = "Title"
+type = "text"
+default = "Today"
+
+[[option]]
+key = "line1"
+label = "Line 1"
+type = "text"
+default = "water the plants"
+
+[[option]]
+key = "line2"
+label = "Line 2"
+type = "text"
+default = "one more commit"
+
+[[option]]
+key = "line3"
+label = "Line 3"
+type = "text"
+default = ""
+
+[[option]]
+key = "paper"
+label = "Paper"
+type = "color"
+default = "#F7E08B"

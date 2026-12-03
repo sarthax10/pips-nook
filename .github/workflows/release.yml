@@ -17,21 +17,19 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - name: Build
         shell: pwsh
-        run: ./build.ps1 --locked
+        run: ./scripts/build.ps1 --locked
       - name: Package
         shell: pwsh
         run: |
-          $v = "${{ github.ref_name }}"
-          $dir = "windowsill-$v-windows-x64"
-          New-Item -ItemType Directory $dir | Out-Null
-          Copy-Item target/release/windowsill.exe $dir/
-          Copy-Item README.md, LICENSE $dir/
-          Copy-Item -Recurse themes, widgets, docs $dir/
-          Copy-Item assets/fonts/OFL.txt $dir/FONTS-OFL.txt
-          Compress-Archive -Path $dir -DestinationPath "$dir.zip"
-      - name: Release
+          $name = "pips-nook-${{ github.ref_name }}-windows-x64"
+          New-Item -ItemType Directory $name | Out-Null
+          Copy-Item target/release/pips-nook.exe, README.md, LICENSE, CHANGELOG.md $name/
+          Copy-Item -Recurse themes, widgets, docs $name/
+          Copy-Item assets/fonts/OFL.txt "$name/FONTS-OFL.txt"
+          Compress-Archive -Path $name -DestinationPath "$name.zip"
+      - name: Publish
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: windowsill-*.zip
+          files: pips-nook-*.zip
           generate_release_notes: true

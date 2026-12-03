@@ -1,10 +1,29 @@
+[widget]
 name = "Clock & Weather"
-author = "Windowsill"
-description = "Big clock, date, city and the current weather."
-width = 360
-height = 172
-refresh = 1           # seconds between redraws (the weather itself updates every 15 minutes)
-glass = true          # draw the theme's frosted glass card behind the template
+author = "Pip's Nook"
+version = "1.0.0"
+description = "A big clock, the date, your city and the current weather."
+size = [360, 172]
+refresh = 1
+providers = ["time", "weather"]
+
+[style]
+glass = true
 radius = 26
-anchor = "top-right"  # where it starts: top-left, top-right, bottom-left, bottom-right, center
-margin = [48, 48]     # distance from that corner, in px
+
+[placement]
+anchor = "top-right"
+margin = [48, 48]
+
+[[option]]
+key = "clock_24h"
+label = "24-hour clock"
+type = "toggle"
+default = false
+
+[[option]]
+key = "show_weather"
+label = "Show the weather"
+type = "toggle"
+default = true
+help = "Set your city on the Location page."

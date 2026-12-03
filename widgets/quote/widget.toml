@@ -1,0 +1,16 @@
+[widget]
+name = "Daily Quote"
+author = "Pip's Nook"
+version = "1.0.0"
+description = "A small, kind line for the day. Changes every morning."
+size = [380, 132]
+refresh = 600
+providers = ["quote"]
+
+[style]
+glass = true
+radius = 24
+
+[placement]
+anchor = "bottom-left"
+margin = [48, 48]

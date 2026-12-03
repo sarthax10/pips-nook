@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="200" viewBox="0 0 220 200">
+  <!-- A paper note with a strip of tape. Lines come from the widget's options. -->
+  <g transform="rotate(-2 110 100)">
+    <path d="M18 22 L202 18 L204 176 Q150 186 96 182 L20 184 Z" fill="{{option.paper}}" stroke="{{color.ink}}" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M96 182 Q150 186 204 176 L196 166 Q150 174 100 172 Z" fill="{{color.ink}}" opacity=".08"/>
+    <rect x="80" y="8" width="62" height="20" rx="3" fill="{{color.cream}}" fill-opacity=".75" stroke="{{color.ink}}" stroke-width="1.6" transform="rotate(3 111 18)"/>
+    <text x="34" y="62" font-family="{{font.display}}" font-size="28" fill="{{color.ink}}">{{option.title}}</text>
+    <path d="M34 72 L120 70" stroke="{{color.ink}}" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+    <g font-family="{{font.display}}" font-size="20" fill="{{color.ink}}">
+      <text x="34" y="104">{{option.line1}}</text>
+      <text x="34" y="132">{{option.line2}}</text>
+      <text x="34" y="160">{{option.line3}}</text>
+    </g>
+  </g>
+</svg>

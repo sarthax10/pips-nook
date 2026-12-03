@@ -1,0 +1,16 @@
+[widget]
+name = "Calendar"
+author = "Pip's Nook"
+version = "1.0.0"
+description = "This month at a glance, with today circled."
+size = [240, 264]
+refresh = 60
+providers = ["calendar"]
+
+[style]
+glass = true
+radius = 24
+
+[placement]
+anchor = "top-right"
+margin = [48, 260]

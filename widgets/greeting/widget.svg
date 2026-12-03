@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="124" viewBox="0 0 400 124">
+  <!-- Big hand-lettered greeting straight on the wallpaper, with a soft outline so it reads anywhere -->
+  <g font-family="{{font.display}}" font-size="46">
+    <text x="10" y="58" fill="none" stroke="{{color.cream}}" stroke-width="7" stroke-linejoin="round">{{time.greeting}}, {{option.name}}</text>
+    <text x="10" y="58" fill="{{color.ink}}">{{time.greeting}}, {{option.name}}</text>
+  </g>
+  {{#if option.show_date}}
+  <g font-family="{{font.ui}}" font-weight="800" font-size="16">
+    <text x="13" y="92" fill="none" stroke="{{color.cream}}" stroke-width="5" stroke-linejoin="round">{{date.long}}</text>
+    <text x="13" y="92" fill="{{color.ink}}">{{date.long}}</text>
+  </g>
+  {{/if}}
+</svg>

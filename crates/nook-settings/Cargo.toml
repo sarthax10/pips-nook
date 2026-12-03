@@ -1,0 +1,18 @@
+[package]
+name = "nook-settings"
+description = "The Pip's Nook settings app."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+nook-core.workspace = true
+resvg.workspace = true
+eframe.workspace = true
+windows.workspace = true
+raw-window-handle = "0.6"
+
+[lints]
+workspace = true

@@ -1,0 +1,123 @@
+//! The theme, widgets and fonts built into the exe, so a single download works on its own.
+//!
+//! On first run they are copied into the data folder, where the user (and the settings app)
+//! can change them. Files the user already has are never overwritten.
+
+use std::io;
+use std::path::{Path, PathBuf};
+
+use crate::paths;
+
+macro_rules! bundle {
+    ($($path:literal),* $(,)?) => {
+        &[$(($path, include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"), "/../../", $path)) as &[u8])),*]
+    };
+}
+
+const FILES: &[(&str, &[u8])] = bundle![
+    "themes/cozy/theme.toml",
+    "themes/cozy/icons/start.svg",
+    "themes/cozy/icons/clock.svg",
+    "themes/cozy/icons/quick.svg",
+    "themes/cozy/icons/bin_empty.svg",
+    "themes/cozy/icons/bin_full.svg",
+    "themes/cozy/apps/code.svg",
+    "themes/cozy/apps/claude.svg",
+    "themes/cozy/apps/discord.svg",
+    "themes/cozy/apps/brave.svg",
+    "themes/cozy/apps/explorer.svg",
+    "themes/cozy/apps/postman.svg",
+    "themes/cozy/apps/pips-nook.svg",
+    "themes/cozy/cursors/Arrow.cur",
+    "themes/cozy/cursors/Help.cur",
+    "themes/cozy/cursors/AppStarting.ani",
+    "themes/cozy/cursors/Wait.ani",
+    "themes/cozy/cursors/Crosshair.cur",
+    "themes/cozy/cursors/IBeam.cur",
+    "themes/cozy/cursors/NWPen.cur",
+    "themes/cozy/cursors/No.cur",
+    "themes/cozy/cursors/SizeNS.cur",
+    "themes/cozy/cursors/SizeWE.cur",
+    "themes/cozy/cursors/SizeNWSE.cur",
+    "themes/cozy/cursors/SizeNESW.cur",
+    "themes/cozy/cursors/SizeAll.cur",
+    "themes/cozy/cursors/UpArrow.cur",
+    "themes/cozy/cursors/Hand.cur",
+    "themes/cozy/cursors/Pin.cur",
+    "themes/cozy/cursors/Person.cur",
+    "widgets/clock-weather/widget.toml",
+    "widgets/clock-weather/widget.svg",
+    "widgets/system/widget.toml",
+    "widgets/system/widget.svg",
+    "widgets/sticky-note/widget.toml",
+    "widgets/sticky-note/widget.svg",
+    "widgets/calendar/widget.toml",
+    "widgets/calendar/widget.svg",
+    "widgets/greeting/widget.toml",
+    "widgets/greeting/widget.svg",
+    "widgets/rings/widget.toml",
+    "widgets/rings/widget.svg",
+    "widgets/quote/widget.toml",
+    "widgets/quote/widget.svg",
+    "themes/midnight-cocoa/theme.toml",
+    "themes/matcha/theme.toml",
+    "themes/sakura/theme.toml",
+    "themes/frost/theme.toml",
+];
+
+/// Fonts every theme can use without shipping them.
+pub const FONTS: &[&[u8]] = &[
+    include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"), "/../../assets/fonts/Nunito-ExtraBold.ttf")),
+    include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"), "/../../assets/fonts/PatrickHand-Regular.ttf")),
+];
+
+/// Copy the built-in theme and widgets into the data folder, skipping files that already exist.
+pub fn install_defaults() {
+    let root = paths::data_dir();
+    for (rel, bytes) in FILES {
+        let dest = root.join(rel);
+        if dest.exists() {
+            continue;
+        }
+        if let Some(parent) = dest.parent() {
+            let _ = std::fs::create_dir_all(parent);
+        }
+        let _ = std::fs::write(dest, bytes);
+    }
+}
+
+/// What a shared folder turned out to be.
+pub enum Package {
+    Theme(PathBuf),
+    Widget(PathBuf),
+}
+
+/// Add a theme or widget folder someone shared. It is copied, so the original can be deleted.
+pub fn install_package(src: &Path) -> io::Result<Package> {
+    let name = src.file_name().ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, "not a folder"))?;
+    if src.join("widget.toml").is_file() {
+        let dest = paths::widgets_dir().join(name);
+        copy_dir(src, &dest)?;
+        Ok(Package::Widget(dest))
+    } else if src.join("theme.toml").is_file() {
+        let dest = paths::themes_dir().join(name);
+        copy_dir(src, &dest)?;
+        Ok(Package::Theme(dest))
+    } else {
+        Err(io::Error::new(io::ErrorKind::InvalidData, "the folder has no widget.toml or theme.toml"))
+    }
+}
+
+fn copy_dir(src: &Path, dest: &Path) -> io::Result<()> {
+    std::fs::create_dir_all(dest)?;
+    for entry in std::fs::read_dir(src)? {
+        let entry = entry?;
+        let to = dest.join(entry.file_name());
+        if entry.file_type()?.is_dir() {
+            copy_dir(&entry.path(), &to)?;
+        } else {
+            std::fs::copy(entry.path(), to)?;
+        }
+    }
+    Ok(())
+}

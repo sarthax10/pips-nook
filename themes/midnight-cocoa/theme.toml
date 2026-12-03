@@ -1,0 +1,23 @@
+name = "Midnight Cocoa"
+author = "Pip's Nook"
+description = "Dark and warm: cocoa glass with cream outlines, for late-night sessions."
+
+[colors]
+ink = "#F3E3C8"
+cream = "#3B2C25"
+accent = "#E0A85A"
+glass = "#21170F"
+leaf = "#9DB186"
+
+[fonts]
+display = "Patrick Hand"
+ui = "Nunito"
+
+[dock]
+icon_size = 52
+magnify = 1.6
+radius = 26
+glass_opacity = 0.5
+blur = 8
+outline = 2.2
+stitch = true

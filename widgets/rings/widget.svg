@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="150" viewBox="0 0 300 150">
+  <!-- Each ring has radius 30; system.*_ring is a ready-made stroke-dasharray for that size. -->
+  <g fill="none" stroke-width="10" stroke-linecap="round">
+    <circle cx="58" cy="64" r="30" stroke="{{color.shade}}"/>
+    <circle cx="58" cy="64" r="30" stroke="{{color.accent}}" stroke-dasharray="{{system.cpu_ring}}" transform="rotate(-90 58 64)"/>
+    <circle cx="150" cy="64" r="30" stroke="{{color.shade}}"/>
+    <circle cx="150" cy="64" r="30" stroke="{{color.leaf}}" stroke-dasharray="{{system.memory_ring}}" transform="rotate(-90 150 64)"/>
+    {{#if option.show_battery}}
+    <circle cx="242" cy="64" r="30" stroke="{{color.shade}}"/>
+    <circle cx="242" cy="64" r="30" stroke="{{color.accent_dark}}" stroke-dasharray="{{system.battery_level_ring}}" transform="rotate(-90 242 64)"/>
+    {{/if}}
+  </g>
+  <g fill="none" stroke="{{color.ink}}" stroke-width="2">
+    <circle cx="58" cy="64" r="36"/><circle cx="58" cy="64" r="24"/>
+    <circle cx="150" cy="64" r="36"/><circle cx="150" cy="64" r="24"/>
+    {{#if option.show_battery}}<circle cx="242" cy="64" r="36"/><circle cx="242" cy="64" r="24"/>{{/if}}
+  </g>
+  <g font-family="{{font.ui}}" font-weight="800" fill="{{color.ink}}" text-anchor="middle">
+    <text x="58" y="70" font-size="15">{{system.cpu}}%</text>
+    <text x="150" y="70" font-size="15">{{system.memory}}%</text>
+    <text x="58" y="126" font-size="12" opacity=".7">CPU</text>
+    <text x="150" y="126" font-size="12" opacity=".7">Memory</text>
+    {{#if option.show_battery}}
+    <text x="242" y="70" font-size="15">{{system.battery_level}}%</text>
+    <text x="242" y="126" font-size="12" opacity=".7">Battery</text>
+    {{/if}}
+  </g>
+</svg>

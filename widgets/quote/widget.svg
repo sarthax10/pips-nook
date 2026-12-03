@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="132" viewBox="0 0 380 132">
+  <!-- a hand-drawn quote mark -->
+  <g fill="{{color.accent}}" stroke="{{color.ink}}" stroke-width="2.2" stroke-linejoin="round">
+    <path d="M24 52 Q24 30 42 24 L44 30 Q34 35 34 44 L40 44 Q46 44 46 52 L46 60 Q46 66 40 66 L30 66 Q24 66 24 60 Z"/>
+    <path d="M54 52 Q54 30 72 24 L74 30 Q64 35 64 44 L70 44 Q76 44 76 52 L76 60 Q76 66 70 66 L60 66 Q54 66 54 60 Z"/>
+  </g>
+  <g font-family="{{font.display}}" font-size="25" fill="{{color.ink}}">
+    <text x="94" y="56">{{quote.line1}}</text>
+    <text x="94" y="86">{{quote.line2}}</text>
+  </g>
+  <text x="94" y="114" font-family="{{font.ui}}" font-weight="800" font-size="11.5" fill="{{color.ink}}" opacity=".55">today's little note</text>
+</svg>
