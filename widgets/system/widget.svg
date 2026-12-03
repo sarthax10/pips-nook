@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="250" height="150" viewBox="0 0 250 150">
+  <!-- Three bars. Each fill is a 150px bar scaled by a 0..1 value. -->
+  <g font-family="{{font.ui}}" font-weight="800" font-size="13" fill="{{color.ink}}">
+    <text x="22" y="38">CPU</text><text x="228" y="38" text-anchor="end">{{sys.cpu}}%</text>
+    <text x="22" y="80">Memory</text><text x="228" y="80" text-anchor="end">{{sys.ram}}%</text>
+    <text x="22" y="122">Battery</text><text x="228" y="122" text-anchor="end">{{sys.battery}}</text>
+  </g>
+  <g stroke="{{color.ink}}" stroke-width="2">
+    <rect x="22" y="46" width="206" height="10" rx="5" fill="{{color.cream}}" fill-opacity=".5"/>
+    <rect x="22" y="88" width="206" height="10" rx="5" fill="{{color.cream}}" fill-opacity=".5"/>
+    <rect x="22" y="130" width="206" height="10" rx="5" fill="{{color.cream}}" fill-opacity=".5"/>
+  </g>
+  <g fill="{{color.accent}}">
+    <rect x="23" y="47" width="204" height="8" rx="4" transform="translate(23 0) scale({{sys.cpu_frac}} 1) translate(-23 0)"/>
+    <rect x="23" y="89" width="204" height="8" rx="4" transform="translate(23 0) scale({{sys.ram_frac}} 1) translate(-23 0)"/>
+    <rect x="23" y="131" width="204" height="8" rx="4" transform="translate(23 0) scale({{sys.battery_frac}} 1) translate(-23 0)"/>
+  </g>
+</svg>

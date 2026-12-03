@@ -1,0 +1,6 @@
+* text=auto
+*.cur binary
+*.ani binary
+*.ttf binary
+*.otf binary
+*.png binary

@@ -1,0 +1,28 @@
+# Cozy: warm cream, ink outlines, mustard accents. The default Windowsill theme.
+name = "Cozy"
+author = "Windowsill"
+description = "Warm cream glass, hand-drawn ink outlines and mustard accents."
+
+[colors]
+ink = "#33261E"      # outlines, text, dots
+cream = "#FBF3E2"    # light fills
+accent = "#D9A441"   # highlights (active app, clock header)
+glass = "#F6EBD6"    # tint washed over the frosted glass
+
+[fonts]
+# Fonts are looked up in this theme's fonts/ folder, then Windowsill's built-in fonts, then Windows.
+display = "Patrick Hand"
+ui = "Nunito"
+
+[dock]
+icon_size = 52           # px at 100% scaling
+magnify = 1.6            # how big icons grow under the mouse (1 = off)
+radius = 26              # corner roundness of the dock
+glass_opacity = 0.18     # 0 = clear glass, 1 = solid tint
+blur = 7                 # glass blur strength
+outline = 2.5            # ink outline width (0 = none)
+stitch = true            # dashed inner edge
+
+# Icons: icons/start.svg, bin_empty.svg, bin_full.svg, quick.svg, clock.svg (a template).
+# App icons: apps/<program>.svg, named after the program file, e.g. apps/code.svg for Code.exe.
+# Apps without an icon here use their own Windows icon.

@@ -1,0 +1,37 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Build
+        shell: pwsh
+        run: ./build.ps1 --locked
+      - name: Package
+        shell: pwsh
+        run: |
+          $v = "${{ github.ref_name }}"
+          $dir = "windowsill-$v-windows-x64"
+          New-Item -ItemType Directory $dir | Out-Null
+          Copy-Item target/release/windowsill.exe $dir/
+          Copy-Item README.md, LICENSE $dir/
+          Copy-Item -Recurse themes, widgets, docs $dir/
+          Copy-Item assets/fonts/OFL.txt $dir/FONTS-OFL.txt
+          Compress-Archive -Path $dir -DestinationPath "$dir.zip"
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: windowsill-*.zip
+          generate_release_notes: true

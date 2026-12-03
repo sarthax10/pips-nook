@@ -1,0 +1,10 @@
+name = "System"
+author = "Windowsill"
+description = "CPU, memory and battery at a glance."
+width = 250
+height = 150
+refresh = 2
+glass = true
+radius = 24
+anchor = "top-right"
+margin = [48, 240]
