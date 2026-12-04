@@ -43,7 +43,12 @@ pub fn fill(out: &mut Values) {
     put("time.hm24", format!("{:02}:{:02}", t.wHour, t.wMinute));
     put("time.ampm", if t.wHour < 12 { "AM" } else { "PM" }.into());
     put("time.seconds", format!("{:02}", t.wSecond));
+    put("time.h", hour12.to_string());
+    put("time.h24", format!("{:02}", t.wHour));
+    put("time.mm", format!("{:02}", t.wMinute));
     put("date.weekday", day.into());
+    put("date.weekday_caps", day.to_uppercase());
+    put("date.month_caps", month.to_uppercase());
     put("date.day", t.wDay.to_string());
     put("date.month", month.into());
     put("date.year", t.wYear.to_string());

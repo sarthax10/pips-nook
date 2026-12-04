@@ -191,6 +191,8 @@ impl Theme {
                 // a theme only needs the app icons it wants to change; the rest come from cozy
                 let mut icons = load_app_icons(&paths::themes_dir().join(FALLBACK).join("apps"));
                 icons.extend(load_app_icons(&dir.join("apps")));
+                // app icons may use the theme's colours too
+                icons.values_mut().for_each(|svg| *svg = crate::template::render(svg, &vars));
                 icons
             },
             id,

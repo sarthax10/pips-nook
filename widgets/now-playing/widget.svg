@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="160" viewBox="0 0 340 160">
+  <defs>
+    <clipPath id="cover"><rect x="20" y="32" width="96" height="96" rx="14"/></clipPath>
+    <clipPath id="words"><rect x="158" y="10" width="166" height="80"/></clipPath>
+  </defs>
+
+  {{#if option.show_record}}
+  <g transform="translate(104 80)">
+    <circle r="47" fill="{{color.ink}}"/>
+    <circle r="38" fill="none" stroke="{{color.cream}}" stroke-width="1" opacity=".18"/>
+    <circle r="30" fill="none" stroke="{{color.cream}}" stroke-width="1" opacity=".18"/>
+    <circle r="22" fill="none" stroke="{{color.cream}}" stroke-width="1" opacity=".18"/>
+    <circle r="13" fill="{{color.accent}}"/>
+    <circle r="2.5" fill="{{color.ink}}"/>
+    <path d="M -30 -26 A 40 40 0 0 1 4 -40" fill="none" stroke="{{color.cream}}" stroke-width="2.4" stroke-linecap="round" opacity=".35"/>
+  </g>
+  {{/if}}
+
+  <rect x="20" y="32" width="96" height="96" rx="14" fill="{{color.accent}}"/>
+  {{#if media.art}}
+  <image href="{{media.art}}" x="20" y="32" width="96" height="96" preserveAspectRatio="xMidYMid slice" clip-path="url(#cover)"/>
+  {{else}}
+  <g transform="translate(68 80)" fill="{{color.cream}}" stroke="{{color.ink}}" stroke-width="2.6" stroke-linejoin="round">
+    <path d="M-6 14 L-6 -18 L16 -23 L16 9" fill="none" stroke-linecap="round"/>
+    <ellipse cx="-12" cy="14" rx="7" ry="5.5"/>
+    <ellipse cx="10" cy="9" rx="7" ry="5.5"/>
+  </g>
+  {{/if}}
+  <rect x="20" y="32" width="96" height="96" rx="14" fill="none" stroke="{{color.ink}}" stroke-width="2.5"/>
+
+  <g clip-path="url(#words)" font-family="{{font.ui}}" font-weight="800" fill="{{color.ink}}">
+    {{#if media.ok}}
+    <text x="162" y="38" font-size="10.5" letter-spacing="1.6" opacity=".55">{{#if media.playing}}NOW PLAYING{{else}}PAUSED{{/if}}{{#if media.app}} · {{media.app}}{{/if}}</text>
+    <text x="161" y="64" font-family="{{font.display}}" font-weight="400" font-size="25">{{media.title}}</text>
+    <text x="162" y="83" font-size="13" opacity=".75">{{media.artist}}</text>
+    {{else}}
+    <text x="162" y="38" font-size="10.5" letter-spacing="1.6" opacity=".55">NOW PLAYING</text>
+    <text x="161" y="64" font-family="{{font.display}}" font-weight="400" font-size="25">Nothing yet</text>
+    <text x="162" y="83" font-size="13" opacity=".75">Play something to see it here</text>
+    {{/if}}
+  </g>
+
+  <rect x="162" y="96" width="158" height="6" rx="3" fill="{{color.ink}}" opacity=".15"/>
+  <rect x="0" y="96" width="158" height="6" rx="3" fill="{{color.accent}}" stroke="{{color.ink}}" stroke-width="1.2"
+        transform="translate(162 0) scale({{media.progress_frac}} 1)"/>
+  {{#if media.has_time}}
+  <g font-family="{{font.ui}}" font-weight="800" font-size="10.5" fill="{{color.ink}}" opacity=".6">
+    <text x="162" y="116">{{media.position}}</text>
+    <text x="320" y="116" text-anchor="end">{{media.duration}}</text>
+  </g>
+  {{/if}}
+
+  <g fill="{{color.ink}}" stroke="{{color.ink}}" stroke-width="2" stroke-linejoin="round">
+    <g transform="translate(194 136)">
+      <path d="M5 -7 L-4 0 L5 7 Z"/>
+      <path d="M-7 -7 L-7 7" stroke-width="2.6" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(288 136)">
+      <path d="M-5 -7 L4 0 L-5 7 Z"/>
+      <path d="M7 -7 L7 7" stroke-width="2.6" stroke-linecap="round"/>
+    </g>
+  </g>
+  <circle cx="241" cy="136" r="17" fill="{{color.accent}}" stroke="{{color.ink}}" stroke-width="2.5"/>
+  {{#if media.playing}}
+  <g fill="{{color.ink}}">
+    <rect x="234.5" y="128.5" width="4.6" height="15" rx="1.6"/>
+    <rect x="242.9" y="128.5" width="4.6" height="15" rx="1.6"/>
+  </g>
+  {{else}}
+  <path d="M236.5 127.5 L249 136 L236.5 144.5 Z" fill="{{color.ink}}" stroke="{{color.ink}}" stroke-width="1.6" stroke-linejoin="round"/>
+  {{/if}}
+</svg>

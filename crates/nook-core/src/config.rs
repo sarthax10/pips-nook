@@ -16,7 +16,29 @@ pub struct Config {
     pub theme: String,
     pub dock: DockSettings,
     pub location: Location,
+    /// How widgets line up when dragged.
+    pub layout: Layout,
     pub widgets: Vec<WidgetEntry>,
+}
+
+/// Snapping while a widget is dragged. Holding Alt while dragging skips it.
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+#[serde(default)]
+pub struct Layout {
+    /// Line up with the screen's edges and with other widgets.
+    pub snap_edges: bool,
+    /// Land on an invisible grid.
+    pub snap_grid: bool,
+    /// Grid spacing in px at 100% scaling.
+    pub grid: u32,
+    /// Space kept between snapped widgets, and between widgets and the screen's edge.
+    pub gap: u32,
+}
+
+impl Default for Layout {
+    fn default() -> Self {
+        Self { snap_edges: true, snap_grid: false, grid: 24, gap: 24 }
+    }
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
@@ -63,6 +85,7 @@ impl Default for Config {
             theme: "cozy".into(),
             dock: DockSettings::default(),
             location: Location::default(),
+            layout: Layout::default(),
             widgets: vec![WidgetEntry { id: "clock-weather".into(), enabled: true, ..Default::default() }],
         }
     }
@@ -85,6 +108,19 @@ impl Config {
                 config
             }
         }
+    }
+
+    /// Save, keeping widget positions from the file: the shell owns those (they change when a widget
+    /// is dragged), so a settings window that has been open for a while can't put widgets back.
+    pub fn save_keeping_positions(&mut self) -> std::io::Result<()> {
+        if let Ok(on_disk) = std::fs::read_to_string(paths::config_file()) {
+            if let Ok(on_disk) = toml::from_str::<Config>(&on_disk) {
+                for entry in &mut self.widgets {
+                    entry.position = on_disk.widget(&entry.id).and_then(|w| w.position);
+                }
+            }
+        }
+        self.save()
     }
 
     pub fn save(&self) -> std::io::Result<()> {

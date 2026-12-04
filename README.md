@@ -1,20 +1,19 @@
 <div align="center">
 
-# Pip's Nook
-
-**A cozy, open customization ecosystem for Windows.**
-
-A frosted-glass dock, desktop widgets, themes, icon packs and cursor packs, all set up from one
-small settings app and all made of plain folders anyone can share.
+<img src="assets/readme/banner.png" alt="Pip's Nook: a cozy, open customization ecosystem for Windows" width="100%">
 
 [![CI](https://github.com/sarthax10/pips-nook/actions/workflows/ci.yml/badge.svg)](https://github.com/sarthax10/pips-nook/actions/workflows/ci.yml)
 [![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-D9A441?style=flat-square&labelColor=33261E)](#install)
 [![Rust](https://img.shields.io/badge/made%20with-Rust-D0714A?style=flat-square&labelColor=33261E)](#build-from-source)
 [![License: MIT](https://img.shields.io/badge/license-MIT-8EA47A?style=flat-square&labelColor=33261E)](LICENSE)
 
+**[Install](#install)** · **[Widgets](#widgets)** · **[Themes](#themes)** · **[Make your own](#make-it-yours-and-share-it)** · **[Build](#build-from-source)**
+
 </div>
 
----
+<br>
+
+<img src="assets/readme/showcase.png" alt="A desktop with the dock, a big centrepiece clock with the weather, a calendar, system rings, a now-playing card and a daily quote" width="100%">
 
 A nook is the cozy corner of a room you make your own. Pip's Nook does that for your desktop, the way
 people "rice" their Linux setups, without editing a single config file.
@@ -23,12 +22,27 @@ people "rice" their Linux setups, without editing a single config file.
 
 | | |
 |---|---|
-| **Dock** | Replaces the taskbar. Pinned and open apps with running dots, icons that grow under the mouse, drag to reorder, Downloads, Recycle Bin, quick settings and a clock. Steps aside for full-screen games and videos. |
-| **Widgets** | Clock & Weather, Calendar, Greeting, System, System Rings, Daily Quote and Sticky Note, or ones you make. Drag them anywhere. |
-| **Settings app** | Every option in one place, on frosted glass with Mac-style window buttons. Live previews; changes apply as you make them. |
-| **Themes** | Cozy, Midnight Cocoa, Matcha, Sakura and Frost: colours, fonts, glass and icons for the dock, widgets and menus. |
-| **Icon packs** | Give any app a new dock icon by dropping in an SVG named after it. |
-| **Cursor packs** | Pointers to match your theme, one click to apply and one to undo. |
+| 🪟 **Dock** | Replaces the taskbar. Pinned and open apps with running dots, icons that grow under the mouse, drag to reorder, Downloads, Recycle Bin, quick settings and a clock. Steps aside for full-screen games and videos. |
+| 🧩 **Widgets** | A Rainmeter-style centrepiece, Now Playing with working buttons, Clock & Weather, Calendar, Greeting, System, System Rings, Daily Quote and Sticky Note, or ones you make. Drag them anywhere; they snap into line and stay where you put them. |
+| 🎛️ **Settings app** | Every option in one place, on frosted glass with Mac-style window buttons. Live previews; changes apply as you make them. |
+| 🎨 **Themes** | Cozy, Midnight Cocoa, Matcha, Sakura and Frost: colours, fonts, glass and icons for the dock, widgets and menus. |
+| 🖼️ **Icon packs** | Over 50 hand-drawn app icons that recolour with the theme. Give any app a new icon by dropping in an SVG named after it. |
+| 🖱️ **Cursor packs** | Pointers to match your theme, one click to apply and one to undo. |
+
+## Widgets
+
+<img src="assets/readme/widgets.png" alt="All the built-in widgets" width="100%">
+
+Switch them on in **Settings → Widgets**. Drag one and it snaps to the screen's edges and to its
+neighbours (or to a grid, if you like); hold <kbd>Alt</kbd> to place it freely. Where you leave it is remembered.
+
+## Themes
+
+<img src="assets/readme/themes.png" alt="Cozy, Midnight Cocoa, Matcha, Sakura and Frost" width="100%">
+
+Everything recolours: the dock, widgets, menus and every icon below.
+
+<img src="assets/readme/icons.png" alt="The cozy icon set" width="100%">
 
 ## Install
 
@@ -45,6 +59,7 @@ Everything is a folder in `%APPDATA%\PipsNook`, so anything you make can be zipp
 added with **Settings → Widgets → Add a widget from a folder** (or **Themes**).
 
 - [Making widgets](docs/widgets.md): an SVG with `{{placeholders}}` plus a short `widget.toml`. Draw it in any editor.
+- `cargo run -p nook-core --example readme_art` redraws the pictures in this README from the real widgets and icons.
 - [Themes, icon packs and cursor packs](docs/themes.md)
 - [Adding a data provider](docs/providers.md) (music, calendar…), for Rust contributors
 - [How it's built](docs/architecture.md)
@@ -61,6 +76,7 @@ it's open.
 ## Privacy
 
 - Nothing is collected and there is no telemetry.
+- Now Playing reads what Windows already shows in its media controls; nothing leaves your PC.
 - The only network request is the weather, and only after you enter a city in **Settings → Location**.
   Then just the city name goes to [Open-Meteo](https://open-meteo.com) (free, no account), about every 15 minutes.
 - Your settings, pins, themes and widgets stay in `%APPDATA%\PipsNook`.

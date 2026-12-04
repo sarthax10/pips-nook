@@ -13,7 +13,8 @@ use nook_core::widget::Package;
 use nook_core::{Values, template, template::escape};
 
 /// Apps shown in mini dock previews (all have icons in the cozy theme).
-const SAMPLE_APPS: [&str; 6] = ["explorer.exe", "code.exe", "brave.exe", "discord.exe", "postman.exe", "claude.exe"];
+const SAMPLE_APPS: [&str; 6] =
+    ["explorer.exe", "firefox.exe", "code.exe", "spotify.exe", "discord.exe", "obsidian.exe"];
 
 pub struct Previews {
     theme: Theme,

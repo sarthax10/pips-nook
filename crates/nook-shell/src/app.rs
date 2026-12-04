@@ -89,11 +89,15 @@ pub fn open_settings(page: Option<&str>) {
 }
 
 /// Change the settings and save them, without a reload (widget positions, toggles from menus).
+/// Change the saved settings. Starts from the file, not our copy, so changes the settings app
+/// saved moments ago (and hasn't asked us to reload for yet) aren't undone.
 pub fn edit_config(change: impl FnOnce(&mut Config)) {
+    let mut config = Config::load();
+    change(&mut config);
+    let _ = config.save();
     STATE.with(|s| {
         if let Some(state) = s.borrow_mut().as_mut() {
-            change(&mut state.config);
-            let _ = state.config.save();
+            state.config = config;
         }
     });
 }

@@ -23,6 +23,27 @@ pub struct Manifest {
     pub placement: Placement,
     #[serde(default, rename = "option")]
     pub options: Vec<OptionSpec>,
+    #[serde(default, rename = "button")]
+    pub buttons: Vec<Button>,
+}
+
+/// A clickable area on the widget that asks a provider to do something, like `media.toggle`.
+/// Providers only accept their own fixed actions, so a shared widget can't run anything else.
+#[derive(Deserialize, Clone, Debug)]
+pub struct Button {
+    /// `[x, y, width, height]` in the SVG's coordinates.
+    pub area: [f32; 4],
+    pub action: String,
+}
+
+impl Manifest {
+    /// The button under a point given in the SVG's coordinates.
+    pub fn button_at(&self, x: f32, y: f32) -> Option<&Button> {
+        self.buttons.iter().find(|b| {
+            let [bx, by, w, h] = b.area;
+            x >= bx && x <= bx + w && y >= by && y <= by + h
+        })
+    }
 }
 
 #[derive(Deserialize, Clone, Debug)]

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="330" viewBox="0 0 640 330">
+  <!-- Text gets a cream edge (painted under the fill) so it reads on busy wallpapers. -->
+  <g font-family="{{font.ui}}" font-weight="800" fill="{{color.ink}}" text-anchor="middle"
+     {{#if option.outline}}stroke="{{color.cream}}" stroke-linejoin="round" paint-order="stroke"{{/if}}>
+    <text x="320" y="44" font-size="22" letter-spacing="17" stroke-width="7">{{date.weekday_caps}}</text>
+
+    <text x="320" y="178" font-family="{{font.display}}" font-weight="400" font-size="168" stroke-width="14">{{#if option.clock_24h}}{{time.h24}}{{else}}{{time.h}}{{/if}}<tspan fill="{{color.accent}}">:</tspan>{{time.mm}}</text>
+
+    <text x="320" y="214" font-size="19" letter-spacing="5" stroke-width="7">{{date.day}} {{date.month_caps}} {{date.year}}</text>
+  </g>
+  <g stroke="{{color.ink}}" stroke-width="2.4" stroke-linecap="round" opacity=".55">
+    <path d="M214 236 L298 236" stroke-dasharray="1 7"/>
+    <path d="M342 236 L426 236" stroke-dasharray="1 7"/>
+  </g>
+  <path d="M320 228 l4 8 -4 8 -4 -8 z" fill="{{color.accent}}" stroke="{{color.ink}}" stroke-width="1.8" stroke-linejoin="round"/>
+
+  {{#if option.show_weather}}
+  {{#if option.show_forecast}}
+  <g transform="translate(0 0)">
+    <g transform="translate(106 254) scale(.82)">{{weather.icon}}</g>
+    <g font-family="{{font.ui}}" font-weight="800" fill="{{color.ink}}"
+       {{#if option.outline}}stroke="{{color.cream}}" stroke-width="5" stroke-linejoin="round" paint-order="stroke"{{/if}}>
+      <text x="166" y="286" font-family="{{font.display}}" font-weight="400" font-size="40" stroke-width="8">{{weather.temp}}</text>
+      <text x="168" y="306" font-size="12.5" opacity=".85">{{weather.desc}}</text>
+      <text x="168" y="322" font-size="11.5" opacity=".65">{{weather.city}}</text>
+    </g>
+    {{#if weather.ok}}
+    <g font-family="{{font.ui}}" font-weight="800" fill="{{color.ink}}" text-anchor="middle"
+       {{#if option.outline}}stroke="{{color.cream}}" stroke-width="5" stroke-linejoin="round" paint-order="stroke"{{/if}}>
+      <text x="356" y="268" font-size="12" letter-spacing="1.5">{{weather.d1.name}}</text>
+      <text x="356" y="318" font-size="12" opacity=".8">{{weather.d1.hi}} {{weather.d1.lo}}</text>
+      <text x="436" y="268" font-size="12" letter-spacing="1.5">{{weather.d2.name}}</text>
+      <text x="436" y="318" font-size="12" opacity=".8">{{weather.d2.hi}} {{weather.d2.lo}}</text>
+      <text x="516" y="268" font-size="12" letter-spacing="1.5">{{weather.d3.name}}</text>
+      <text x="516" y="318" font-size="12" opacity=".8">{{weather.d3.hi}} {{weather.d3.lo}}</text>
+    </g>
+    <g transform="translate(340 272) scale(.5)">{{weather.d1.icon}}</g>
+    <g transform="translate(420 272) scale(.5)">{{weather.d2.icon}}</g>
+    <g transform="translate(500 272) scale(.5)">{{weather.d3.icon}}</g>
+    {{/if}}
+  </g>
+  {{else}}
+  <g transform="translate(226 254) scale(.82)">{{weather.icon}}</g>
+  <g font-family="{{font.ui}}" font-weight="800" fill="{{color.ink}}"
+     {{#if option.outline}}stroke="{{color.cream}}" stroke-width="5" stroke-linejoin="round" paint-order="stroke"{{/if}}>
+    <text x="286" y="286" font-family="{{font.display}}" font-weight="400" font-size="40" stroke-width="8">{{weather.temp}}</text>
+    <text x="288" y="306" font-size="12.5" opacity=".85">{{weather.desc}} · {{weather.city}}</text>
+  </g>
+  {{/if}}
+  {{/if}}
+</svg>

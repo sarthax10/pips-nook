@@ -22,10 +22,10 @@ version = "1.0.0"
 description = "What it shows."
 size = [260, 120]        # card size in px at 100% scaling; match the SVG's viewBox
 refresh = 1              # seconds between redraws (0.5 to 3600)
-providers = ["time"]     # data it uses: time, system, weather, calendar, quote (see below)
+providers = ["time"]     # data it uses: time, system, weather, calendar, quote, media (see below)
 
 [style]
-glass = true             # draw the theme's frosted-glass card behind the SVG
+glass = true             # draw the theme's frosted-glass card; false = text straight on the wallpaper
 radius = 24
 
 [placement]
@@ -39,6 +39,10 @@ type = "toggle"          # toggle, text, choice or color
 default = true
 help = "Optional hint shown under the control."
 ```
+
+[[button]]               # optional clickable areas (see "Buttons" below)
+area = [200, 120, 36, 36]  # x, y, width, height in the SVG's coordinates
+action = "media.toggle"
 
 Option types:
 
@@ -82,6 +86,8 @@ Unknown names render as nothing, so a typo can't break the widget.
 | `{{time.ampm}}` / `{{time.seconds}}` | `PM` / `07` |
 | `{{date.weekday}}` `{{date.day}}` `{{date.month}}` `{{date.year}}` | `Thursday` `3` `December` `2026` |
 | `{{date.short}}` / `{{date.long}}` | `THU 3` / `Thursday · 3 December` |
+| `{{time.h}}` / `{{time.h24}}` / `{{time.mm}}` | `9` / `21` / `41`, to style hours and minutes apart |
+| `{{date.weekday_caps}}` / `{{date.month_caps}}` | `THURSDAY` / `DECEMBER` |
 | `{{time.greeting}}` | `Good morning`, `Good afternoon`, `Good evening`, `Good night` |
 
 ### `system`
@@ -103,6 +109,8 @@ Uses the city from **Settings → Location**; nothing is fetched without one.
 | `{{weather.ok}}` | `true` once a reading has arrived |
 | `{{weather.city}}` `{{weather.temp}}` `{{weather.desc}}` `{{weather.hilo}}` | `Lisbon` `21°` `Partly cloudy` `H 24°  L 15°` |
 | `{{weather.icon}}` | a drawn 64×64 weather picture in the theme's colours; place it with `<g transform="…">` |
+| `{{weather.feels}}` `{{weather.humidity}}` `{{weather.wind}}` | `Feels like 20°` `62%` `11 km/h` |
+| `{{weather.d1.name}}` `{{weather.d1.icon}}` `{{weather.d1.hi}}` `{{weather.d1.lo}}` | the next three days, `d1` to `d3`: `Sat`, a picture, `24°`, `15°` |
 
 ### `calendar`
 
@@ -120,9 +128,35 @@ A short, kind line that changes every day. Works offline.
 | `{{quote.text}}` | `Water the plants, water yourself.` |
 | `{{quote.line1}}` / `{{quote.line2}}` | the same, split over two lines of about 30 characters |
 
+### `media`
+
+What's playing in any app that shows up in Windows' media controls (Spotify, browsers, Media Player…).
+Read locally; nothing goes online.
+
+| Placeholder | Example |
+|---|---|
+| `{{media.ok}}` / `{{media.playing}}` | `true` when something is loaded / playing |
+| `{{media.title}}` `{{media.artist}}` `{{media.app}}` | `Rainy Window` `Lofi Garden` `Spotify` |
+| `{{media.art}}` | the cover as a `data:` image: `<image href="{{media.art}}" …/>` (empty if the app has none) |
+| `{{media.position}}` / `{{media.duration}}` / `{{media.has_time}}` | `1:24` / `3:20` / `true` when the app reports a length |
+| `{{media.progress_frac}}` | `0.420`, for bars |
+
+## Buttons
+
+A widget can have clickable areas that ask a provider to do something. Only these actions exist,
+so a shared widget still can't run anything:
+
+| `action` | |
+|---|---|
+| `media.toggle` | play / pause |
+| `media.next` / `media.previous` | skip |
+
+The pointer turns into a hand over a button. A click that turns into a drag moves the widget instead.
+
 ## Rules for shared widgets
 
-- SVG and TOML only. No scripts, no links to the web, no embedded files.
+- SVG and TOML only. No scripts and no links to files or the web (the Nook won't load them anyway;
+  pictures can only come from `data:` URIs).
 - `widget.svg` under 512 KB.
 - Prefer the theme's fonts and colours so the widget suits every theme.
 

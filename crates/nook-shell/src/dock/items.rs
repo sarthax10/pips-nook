@@ -89,6 +89,8 @@ pub struct ThemeIcons {
     pub bin_empty: Rc<String>,
     pub bin_full: Rc<String>,
     pub quick: Rc<String>,
+    /// The theme's Downloads folder icon; Windows' own if the theme has none.
+    pub downloads: Option<Rc<String>>,
     pub clock_template: String,
 }
 
@@ -100,6 +102,7 @@ impl ThemeIcons {
             bin_empty: icon("bin_empty"),
             bin_full: icon("bin_full"),
             quick: icon("quick"),
+            downloads: theme.icon_source("downloads").map(|_| icon("downloads")),
             clock_template: theme.icon_source("clock").unwrap_or_default(),
         }
     }
@@ -178,8 +181,12 @@ pub fn build(input: &Inputs, names: &mut std::collections::HashMap<String, Strin
         "downloads",
         "Downloads",
         Action::Downloads,
-        Source::File(downloads.clone()),
-        format!("file:{}", downloads.to_lowercase()),
+        input.icons.downloads.clone().map_or_else(|| Source::File(downloads.clone()), Source::Svg),
+        if input.icons.downloads.is_some() {
+            "theme:downloads".into()
+        } else {
+            format!("file:{}", downloads.to_lowercase())
+        },
     )));
     let full = input.recycle_bin_items > 0;
     let bin = Item::new(

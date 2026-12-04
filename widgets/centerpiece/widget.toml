@@ -1,0 +1,41 @@
+[widget]
+name = "Centerpiece"
+author = "Pip's Nook"
+version = "1.0.0"
+description = "A big Rainmeter-style clock for the middle of your desktop, with the date, the weather and the next three days."
+size = [640, 330]
+refresh = 1
+providers = ["time", "weather"]
+
+[style]
+glass = false
+
+[placement]
+anchor = "center"
+margin = [0, 0]
+
+[[option]]
+key = "clock_24h"
+label = "24-hour clock"
+type = "toggle"
+default = false
+
+[[option]]
+key = "outline"
+label = "Sticker outline"
+type = "toggle"
+default = true
+help = "A soft edge around the text so it stays readable on any wallpaper."
+
+[[option]]
+key = "show_weather"
+label = "Show the weather"
+type = "toggle"
+default = true
+help = "Set your city on the Location page."
+
+[[option]]
+key = "show_forecast"
+label = "Show the next three days"
+type = "toggle"
+default = true

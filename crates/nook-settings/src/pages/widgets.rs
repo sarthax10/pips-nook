@@ -20,6 +20,8 @@ pub fn show(app: &mut Settings, ui: &mut egui::Ui) {
         &format!("{on} of {} on your desktop. Drag them anywhere; right-click one for more.", app.widgets.len()),
     );
     ui.add_space(12.0);
+    placement(app, ui);
+    ui.add_space(14.0);
 
     let packages = app.widgets.clone();
     for pair in packages.chunks(2) {
@@ -41,6 +43,34 @@ pub fn show(app: &mut Settings, ui: &mut egui::Ui) {
     }
 
     add_more(app, ui);
+}
+
+/// Snapping while dragging. Positions themselves are remembered by the shell, not set here.
+fn placement(app: &mut Settings, ui: &mut egui::Ui) {
+    style::card().show(ui, |ui| {
+        ui.set_width(ui.available_width());
+        style::subheading(ui, "Lining them up");
+        style::hint(ui, "Where you drag a widget is remembered, through restarts and changes here. Hold Alt while dragging to place it freely.");
+        ui.add_space(6.0);
+        let layout = &mut app.config.layout;
+        let mut changed = false;
+        ui.horizontal_wrapped(|ui| {
+            changed |= ui.checkbox(&mut layout.snap_edges, "Snap to screen edges and other widgets").changed();
+            ui.add_space(18.0);
+            changed |= ui.checkbox(&mut layout.snap_grid, "Snap to a grid").changed();
+        });
+        egui::Grid::new("layout-sizes").num_columns(2).spacing([16.0, 8.0]).show(ui, |ui| {
+            ui.label("Space between widgets");
+            changed |= ui.add(egui::Slider::new(&mut layout.gap, 0..=96).suffix(" px")).changed();
+            ui.end_row();
+            ui.add_enabled_ui(layout.snap_grid, |ui| ui.label("Grid size"));
+            changed |= ui.add_enabled(layout.snap_grid, egui::Slider::new(&mut layout.grid, 8..=128).suffix(" px")).changed();
+            ui.end_row();
+        });
+        if changed {
+            app.changed();
+        }
+    });
 }
 
 fn widget_card(app: &mut Settings, ui: &mut egui::Ui, package: &Package) {

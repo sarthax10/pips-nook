@@ -6,6 +6,7 @@
 //! 3. document its values in `docs/widgets.md`.
 
 mod calendar;
+mod media;
 mod quote;
 mod system;
 mod time;
@@ -24,6 +25,12 @@ pub use weather::weather_icon;
 /// slow work (like network requests) belongs on a background thread the provider owns.
 pub trait Provider {
     fn update(&mut self, out: &mut Values);
+
+    /// Run an action a widget's button asked for (`media.toggle`…). Returns whether this provider
+    /// handled it. Only providers decide what actions exist, so a widget can't do anything else.
+    fn action(&mut self, _name: &str) -> bool {
+        false
+    }
 }
 
 /// Everything a provider may read when it is created.
@@ -39,6 +46,7 @@ pub const CATALOG: &[(&str, &str)] = &[
     ("weather", "Current weather for your city (needs a city on the Location page)"),
     ("calendar", "This month as a drawn grid"),
     ("quote", "A cozy line for the day"),
+    ("media", "What's playing, with play/pause and skip buttons"),
 ];
 
 fn create(id: &str, ctx: &Context) -> Option<Box<dyn Provider>> {
@@ -51,6 +59,7 @@ fn create(id: &str, ctx: &Context) -> Option<Box<dyn Provider>> {
             Box::new(calendar::Calendar::new(&ctx.theme.style, font))
         }
         "quote" => Box::new(quote::Quote),
+        "media" => Box::new(media::Media::start()),
         _ => return None,
     })
 }
@@ -69,5 +78,10 @@ impl ProviderSet {
         for p in &mut self.providers {
             p.update(out);
         }
+    }
+
+    /// Hand an action to whichever provider knows it.
+    pub fn action(&mut self, name: &str) -> bool {
+        self.providers.iter_mut().any(|p| p.action(name))
     }
 }

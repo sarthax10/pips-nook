@@ -32,7 +32,13 @@ impl SvgRenderer {
             db.load_system_fonts();
         }
         db.set_sans_serif_family("Nunito");
-        let options = usvg::Options { fontdb: Arc::new(db), ..usvg::Options::default() };
+        // pictures inside widgets may only be `data:` URIs (like the cover art providers hand
+        // over), never files or web addresses
+        let image_href_resolver = usvg::ImageHrefResolver {
+            resolve_data: usvg::ImageHrefResolver::default_data_resolver(),
+            resolve_string: Box::new(|_, _| None),
+        };
+        let options = usvg::Options { fontdb: Arc::new(db), image_href_resolver, ..usvg::Options::default() };
         Self { options }
     }
 

@@ -1,7 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <!-- Pip's Nook mark, in the theme's colours -->
-  <rect x="4" y="4" width="56" height="56" rx="17" fill="{{color.accent}}" stroke="{{color.ink}}" stroke-width="3.5"/>
-  <path d="M19 50 L19 31 A13 13 0 0 1 45 31 L45 50 Z" fill="{{color.cream}}" stroke="{{color.ink}}" stroke-width="3.5" stroke-linejoin="round"/>
-  <path d="M32 50 L32 40" stroke="{{color.ink}}" stroke-width="3" stroke-linecap="round"/>
-  <path d="M32 41 Q26 40 25 34 Q31 34 32 41 Z M32 41 Q38 40 39 34 Q33 34 32 41 Z" fill="{{color.leaf}}" stroke="{{color.ink}}" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- Start: a little four-pane window with the lights on -->
+  <rect x="5" y="5" width="54" height="54" rx="16" fill="{{color.ink}}"/>
+  <rect x="5" y="5" width="54" height="54" rx="16" fill="{{color.accent}}" opacity=".12"/>
+  <g stroke="{{color.ink}}" stroke-width="2.4" stroke-linejoin="round">
+    <rect x="16" y="16" width="15" height="15" rx="4.5" fill="{{color.accent}}"/>
+    <rect x="33" y="16" width="15" height="15" rx="4.5" fill="{{color.cream}}"/>
+    <rect x="16" y="33" width="15" height="15" rx="4.5" fill="{{color.cream}}"/>
+    <rect x="33" y="33" width="15" height="15" rx="4.5" fill="{{color.accent}}"/>
+  </g>
+  <path d="M19 20 Q21 18.5 24 19" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".6"/>
+  <path d="M36 37 Q38 35.5 41 36" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".6"/>
+  <path d="M49.5 7.5 l1.6 3.4 3.6 .5 -2.6 2.5 .6 3.6 -3.2 -1.7 -3.2 1.7 .6 -3.6 -2.6 -2.5 3.6 -.5 z" fill="{{color.accent}}" stroke="{{color.ink}}" stroke-width="1.6" stroke-linejoin="round"/>
 </svg>

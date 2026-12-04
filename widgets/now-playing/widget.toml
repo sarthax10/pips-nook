@@ -1,0 +1,35 @@
+[widget]
+name = "Now Playing"
+author = "Pip's Nook"
+version = "1.0.0"
+description = "What's playing in Spotify, your browser or any player, with cover art and play, pause and skip buttons."
+size = [340, 160]
+refresh = 1
+providers = ["media"]
+
+[style]
+glass = true
+radius = 26
+
+[placement]
+anchor = "bottom-left"
+margin = [48, 140]
+
+[[option]]
+key = "show_record"
+label = "Record peeking out"
+type = "toggle"
+default = true
+
+# Clickable areas, in the SVG's coordinates: [x, y, width, height]
+[[button]]
+area = [178, 120, 32, 32]
+action = "media.previous"
+
+[[button]]
+area = [222, 117, 38, 38]
+action = "media.toggle"
+
+[[button]]
+area = [272, 120, 32, 32]
+action = "media.next"

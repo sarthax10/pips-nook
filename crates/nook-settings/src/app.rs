@@ -121,7 +121,7 @@ impl Settings {
             return;
         }
         self.changed_at = None;
-        if let Err(e) = self.config.save() {
+        if let Err(e) = self.config.save_keeping_positions() {
             self.notify(format!("Couldn't save the settings: {e}"));
             return;
         }

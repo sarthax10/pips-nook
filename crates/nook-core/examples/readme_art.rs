@@ -18,7 +18,8 @@ use nook_core::theme::{Rgb, Theme, hex, mix, parse_hex};
 use nook_core::{Values, widget};
 
 /// Apps on the showcase dock, in order; the first three show a running dot.
-const DOCK_APPS: &[&str] = &["explorer", "brave", "code", "windowsterminal", "spotify", "discord", "obsidian", "figma"];
+const DOCK_APPS: &[&str] =
+    &["explorer", "firefox", "code", "windowsterminal", "spotify", "discord", "obsidian", "figma", "steam"];
 const THEMES: &[&str] = &["cozy", "midnight-cocoa", "matcha", "sakura", "frost"];
 
 fn root() -> PathBuf {
@@ -92,6 +93,9 @@ fn sample_values(theme: &Theme) -> Values {
         ("time.hour_angle", "290.5"),
         ("time.minute_angle", "246"),
         ("time.greeting", "Good morning"),
+        ("time.h", "9"),
+        ("time.h24", "09"),
+        ("time.mm", "41"),
         ("weather.ok", "true"),
         ("weather.city", "Lisbon"),
         ("weather.temp", "21°"),
@@ -107,6 +111,7 @@ fn sample_values(theme: &Theme) -> Values {
         ("media.app", "Spotify"),
         ("media.progress_frac", "0.420"),
         ("media.position", "1:24"),
+        ("media.has_time", "true"),
         ("media.duration", "3:20"),
     ];
     for (k, val) in fixed {
@@ -121,6 +126,15 @@ fn sample_values(theme: &Theme) -> Values {
     v.insert("system.battery".into(), "84%".into());
     v.insert("system.battery_frac".into(), "0.840".into());
     v.insert("weather.icon".into(), providers::weather_icon(2, true, &theme.style));
+    for (n, (name, code, hi, lo)) in
+        [("Sat", 0, 24, 15), ("Sun", 61, 19, 13), ("Mon", 3, 21, 14)].into_iter().enumerate()
+    {
+        let d = format!("weather.d{}", n + 1);
+        v.insert(format!("{d}.name"), name.into());
+        v.insert(format!("{d}.icon"), providers::weather_icon(code, true, &theme.style));
+        v.insert(format!("{d}.hi"), format!("{hi}°"));
+        v.insert(format!("{d}.lo"), format!("{lo}°"));
+    }
     v
 }
 
@@ -155,7 +169,10 @@ fn placed_widget(p: &Palette, values: &Values, id: &str, x: f32, y: f32) -> Stri
     if manifest.style.glass {
         out.push_str(&card(p, x, y, w, h, manifest.style.radius));
     }
-    out.push_str(&format!(r#"<svg x="{x}" y="{y}" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{}</svg>"#, inner(&svg)));
+    out.push_str(&format!(
+        r#"<svg x="{x}" y="{y}" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{}</svg>"#,
+        inner(&svg)
+    ));
     out
 }
 
@@ -170,7 +187,7 @@ fn dock(p: &Palette, values: &Values, apps: &[&str], cx: f32, bottom: f32, size:
     let ink = p.color("ink").to_string();
     let mut out = card(p, x0, y0, w, h, 26.0);
     let mut x = x0 + 18.0;
-    let mut icon = |svg: &str, running: bool, out: &mut String, x: &mut f32| {
+    let icon = |svg: &str, running: bool, out: &mut String, x: &mut f32| {
         out.push_str(&format!(
             r#"<svg x="{x}" y="{}" width="{size}" height="{size}" viewBox="0 0 64 64">{}</svg>"#,
             y0 + 11.0,
@@ -202,7 +219,12 @@ fn dock(p: &Palette, values: &Values, apps: &[&str], cx: f32, bottom: f32, size:
     separator(&mut out, &mut x);
     icon(&p.icon("cozy/icons/quick"), false, &mut out, &mut x);
     let mut clock = p.vars.clone();
-    clock.extend(values.iter().filter(|(k, _)| k.starts_with("time.") || k.starts_with("date.")).map(|(k, v)| (k.clone(), v.clone())));
+    clock.extend(
+        values
+            .iter()
+            .filter(|(k, _)| k.starts_with("time.") || k.starts_with("date."))
+            .map(|(k, v)| (k.clone(), v.clone())),
+    );
     icon(&template::render(&read("themes/cozy/icons/clock.svg"), &clock), false, &mut out, &mut x);
     out
 }
@@ -215,7 +237,7 @@ fn banner(p: &Palette) -> String {
         let t = Palette::load(id);
         let x = 470.0 + i as f32 * 34.0;
         dots.push_str(&format!(
-            r#"<circle cx="{x}" cy="268" r="11" fill="{}" stroke="{ink}" stroke-width="2.5"/>"#,
+            r#"<circle cx="{x}" cy="282" r="11" fill="{}" stroke="{ink}" stroke-width="2.5"/>"#,
             t.color("accent")
         ));
     }
@@ -225,10 +247,10 @@ fn banner(p: &Palette) -> String {
 <rect x="22" y="22" width="1236" height="316" rx="30" fill="none" stroke="{ink}" stroke-width="2" stroke-dasharray="9 7" opacity=".3"/>
 <path d="M10 290 Q 240 250 470 300 T 940 286 T 1270 270 L1270 310 A40 40 0 0 1 1230 350 L50 350 A40 40 0 0 1 10 310 Z" fill="{leaf}" opacity=".22"/>
 <g transform="translate(120 60) scale(3.6)">{logo}</g>
-<text x="466" y="176" font-family="Patrick Hand" font-size="118" fill="{ink}">Pip's Nook</text>
-<text x="470" y="226" font-family="Nunito" font-weight="800" font-size="27" fill="{ink}" opacity=".72">A cozy, open customization ecosystem for Windows</text>
+<text x="466" y="160" font-family="Patrick Hand" font-size="104" fill="{ink}">Pip's Nook</text>
+<text x="470" y="238" font-family="Nunito" font-weight="800" font-size="26" fill="{ink}" opacity=".72">A cozy, open customization ecosystem for Windows</text>
 {dots}
-<text x="650" y="276" font-family="Nunito" font-weight="800" font-size="20" fill="{ink}" opacity=".5">dock · widgets · themes · icons · cursors</text>
+<text x="650" y="290" font-family="Nunito" font-weight="800" font-size="20" fill="{ink}" opacity=".5">dock · widgets · themes · icons · cursors</text>
 <g fill="{accent}" stroke="{ink}" stroke-width="2.5" stroke-linejoin="round">
   <path d="M1130 86 l7 15 16 2 -12 11 3 16 -14 -8 -14 8 3 -16 -12 -11 16 -2 z"/>
   <path d="M1196 150 l4 9 10 1 -7 7 2 10 -9 -5 -9 5 2 -10 -7 -7 10 -1 z" transform="translate(-10 0)"/>
@@ -244,12 +266,12 @@ fn hills(w: f32, h: f32, p: &Palette) -> String {
     format!(
         r##"<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4D8B4"/><stop offset=".7" stop-color="#F9E9D2"/></linearGradient>
 <rect width="{w}" height="{h}" fill="url(#sky)"/>
-<circle cx="{}" cy="{}" r="120" fill="{accent}" opacity=".55"/>
+<circle cx="{}" cy="{}" r="110" fill="{accent}" opacity=".5"/>
 <path d="M0 {} Q {} {} {} {} T {w} {} L{w} {h} L0 {h} Z" fill="{leaf}" opacity=".55"/>
 <path d="M0 {} Q {} {} {} {} T {w} {} L{w} {h} L0 {h} Z" fill="{leaf}" opacity=".85"/>
 <path d="M0 {} Q {} {} {} {} T {w} {} L{w} {h} L0 {h} Z" fill="{ink}" opacity=".18"/>"##,
-        w * 0.58,
-        h * 0.36,
+        w * 0.8,
+        h * 0.52,
         h * 0.62,
         w * 0.2,
         h * 0.5,
@@ -286,7 +308,9 @@ fn showcase(p: &Palette, values: &Values) -> String {
         }
     }
     body.push_str(&dock(p, values, DOCK_APPS, w / 2.0, h - 22.0, 56.0));
-    format!(r#"<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{DEFS}{body}</svg>"#)
+    format!(
+        r#"<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{DEFS}{body}</svg>"#
+    )
 }
 
 fn themes_strip() -> String {
@@ -331,7 +355,17 @@ fn themes_strip() -> String {
 }
 
 fn widget_gallery(p: &Palette, values: &Values) -> String {
-    let ids = ["centerpiece", "now-playing", "clock-weather", "calendar", "rings", "system", "greeting", "quote", "sticky-note"];
+    let ids = [
+        "centerpiece",
+        "now-playing",
+        "clock-weather",
+        "calendar",
+        "rings",
+        "system",
+        "greeting",
+        "quote",
+        "sticky-note",
+    ];
     let mut x = 10.0;
     let mut y = 10.0;
     let mut row_h: f32 = 0.0;
@@ -353,7 +387,39 @@ fn widget_gallery(p: &Palette, values: &Values) -> String {
         row_h = row_h.max(h);
     }
     let h = y + row_h + 20.0;
-    format!(r#"<svg xmlns="http://www.w3.org/2000/svg" width="{max_w}" height="{h}" viewBox="0 0 {max_w} {h}">{DEFS}{body}</svg>"#)
+    format!(
+        r#"<svg xmlns="http://www.w3.org/2000/svg" width="{max_w}" height="{h}" viewBox="0 0 {max_w} {h}">{DEFS}{body}</svg>"#
+    )
+}
+
+/// Every app icon in the cozy theme, in a grid.
+fn icon_sheet(p: &Palette) -> String {
+    let mut names: Vec<String> = std::fs::read_dir(root().join("themes/cozy/apps"))
+        .expect("apps folder")
+        .flatten()
+        .filter_map(|e| e.path().file_stem().map(|s| s.to_string_lossy().to_string()))
+        .collect();
+    names.sort();
+    // aliases share a drawing; show each drawing once
+    let mut seen = std::collections::HashSet::new();
+    let icons: Vec<String> = ["icons/start", "icons/downloads", "icons/bin_full", "icons/quick"]
+        .iter()
+        .map(|i| p.icon(&format!("cozy/{i}")))
+        .chain(names.iter().map(|n| p.icon(&format!("cozy/apps/{n}"))))
+        .filter(|svg| seen.insert(svg.clone()))
+        .collect();
+    let (cell, cols) = (76.0, 12);
+    let rows = icons.len().div_ceil(cols);
+    let (w, h) = (cols as f32 * cell + 16.0, rows as f32 * cell + 16.0);
+    let mut body = String::new();
+    for (i, svg) in icons.iter().enumerate() {
+        let (x, y) = (8.0 + (i % cols) as f32 * cell + 6.0, 8.0 + (i / cols) as f32 * cell + 6.0);
+        body.push_str(&format!(
+            r#"<svg x="{x}" y="{y}" width="64" height="64" viewBox="0 0 64 64">{}</svg>"#,
+            inner(svg)
+        ));
+    }
+    format!(r#"<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{body}</svg>"#)
 }
 
 fn main() {
@@ -372,6 +438,7 @@ fn main() {
         ("showcase", showcase(&cozy, &values), 1.0),
         ("themes", themes_strip(), 1.0),
         ("widgets", widget_gallery(&cozy, &values), 1.0),
+        ("icons", icon_sheet(&cozy), 1.0),
     ];
     for (name, svg, scale) in pictures {
         let pixmap = renderer.scaled(&svg, scale).unwrap_or_else(|| panic!("{name}.svg doesn't parse"));

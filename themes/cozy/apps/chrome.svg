@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <rect x="5" y="5" width="54" height="54" rx="15" fill="#F2E6CF"/>
+  <path d="M5 40 L59 40 L59 44 Q59 59 44 59 L20 59 Q5 59 5 44 Z" fill="#D9C7A3" opacity=".5"/>
+  <path d="M12 9 Q32 6 52 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".35"/>
+  <rect x="5" y="5" width="54" height="54" rx="15" fill="none" stroke="{{color.ink}}" stroke-width="3"/>
+<g transform="translate(32 32)" stroke="{{color.ink}}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M0 -19 A19 19 0 0 1 16.5 9.5 L6.9 4 A8 8 0 0 0 0 -8 Z" fill="#E8B23E"/><path d="M16.5 9.5 A19 19 0 0 1 -16.5 9.5 L-6.9 4 A8 8 0 0 0 6.9 4 Z" fill="#6FA05A"/><path d="M-16.5 9.5 A19 19 0 0 1 0 -19 L0 -8 A8 8 0 0 0 -6.9 4 Z" fill="#D9634E"/><circle r="8" fill="#5E93C2" stroke="{{color.cream}}" stroke-width="3"/><circle r="19" fill="none"/></g>
+</svg>

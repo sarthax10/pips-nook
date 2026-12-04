@@ -13,7 +13,7 @@ rust-version = "1.85"
 nook-core = { path = "crates/nook-core" }
 nook-shell = { path = "crates/nook-shell" }
 nook-settings = { path = "crates/nook-settings" }
-resvg = { version = "0.45", default-features = false, features = ["text", "system-fonts", "memmap-fonts"] }
+resvg = { version = "0.45", default-features = false, features = ["text", "system-fonts", "memmap-fonts", "raster-images"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 toml = { version = "0.9", default-features = false, features = ["parse", "display", "serde"] }
@@ -22,6 +22,7 @@ eframe = { version = "0.38", default-features = false, features = ["glow", "defa
 [workspace.dependencies.windows]
 version = "0.61"
 features = [
+  "Foundation", "Media_Control", "Storage_Streams",
   "Win32_Foundation", "Win32_Security", "Win32_UI_WindowsAndMessaging", "Win32_Graphics_Gdi", "Win32_Graphics_Dwm",
   "Win32_System_Threading", "Win32_System_LibraryLoader", "Win32_System_SystemInformation", "Win32_System_Console",
   "Win32_System_Power", "Win32_System_Registry", "Win32_System_Com", "Win32_System_Com_StructuredStorage",

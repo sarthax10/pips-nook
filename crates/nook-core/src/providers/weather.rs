@@ -23,7 +23,15 @@ struct Reading {
     low: f64,
     code: i64,
     day: bool,
+    feels: f64,
+    humidity: f64,
+    wind: f64,
+    /// The next days: (weekday, weather code, high, low).
+    days: Vec<(&'static str, i64, f64, f64)>,
 }
+
+/// Days ahead in `weather.d1.*` … `weather.d3.*`.
+const DAYS_AHEAD: usize = 3;
 
 #[derive(Default)]
 struct Shared {
@@ -34,6 +42,7 @@ struct Shared {
 
 pub struct Weather {
     city: String,
+    wind_unit: &'static str,
     style: Style,
     shared: Arc<(Mutex<Shared>, Condvar)>,
     worker: Option<JoinHandle<()>>,
@@ -47,7 +56,8 @@ impl Weather {
             let (city, fahrenheit, shared) = (city.clone(), location.fahrenheit, shared.clone());
             std::thread::Builder::new().name("weather".into()).spawn(move || run(&city, fahrenheit, &shared)).ok()
         });
-        Self { city, style: style.clone(), shared, worker: worker.flatten() }
+        let wind_unit = if location.fahrenheit { "mph" } else { "km/h" };
+        Self { city, wind_unit, style: style.clone(), shared, worker: worker.flatten() }
     }
 }
 
@@ -93,14 +103,30 @@ fn geocode(city: &str) -> Option<(f64, f64, String)> {
 }
 
 fn forecast(lat: f64, lon: f64, name: &str, fahrenheit: bool) -> Option<Reading> {
-    let unit = if fahrenheit { "&temperature_unit=fahrenheit" } else { "" };
+    let unit = if fahrenheit { "&temperature_unit=fahrenheit&wind_speed_unit=mph" } else { "" };
     let path = format!(
-        "/v1/forecast?latitude={lat:.3}&longitude={lon:.3}&current=temperature_2m,weather_code,is_day\
-         &daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=auto{unit}"
+        "/v1/forecast?latitude={lat:.3}&longitude={lon:.3}\
+         &current=temperature_2m,weather_code,is_day,apparent_temperature,relative_humidity_2m,wind_speed_10m\
+         &daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days={}&timezone=auto{unit}",
+        DAYS_AHEAD + 1
     );
     let json: serde_json::Value = serde_json::from_str(&net::get("api.open-meteo.com", &path)?).ok()?;
     let (current, daily) = (json.get("current")?, json.get("daily")?);
+    let column = |k: &str, i: usize| daily.get(k).and_then(|c| c.get(i));
+    let days = (1..=DAYS_AHEAD)
+        .filter_map(|i| {
+            let date = column("time", i)?.as_str()?;
+            let code = column("weather_code", i)?.as_i64()?;
+            let (high, low) = (column("temperature_2m_max", i)?.as_f64()?, column("temperature_2m_min", i)?.as_f64()?);
+            Some((weekday_short(date)?, code, high, low))
+        })
+        .collect();
+    let number = |k: &str| current.get(k).and_then(serde_json::Value::as_f64).unwrap_or(f64::NAN);
     Some(Reading {
+        feels: number("apparent_temperature"),
+        humidity: number("relative_humidity_2m"),
+        wind: number("wind_speed_10m"),
+        days,
         city: name.to_string(),
         temp: current.get("temperature_2m")?.as_f64()?,
         code: current.get("weather_code")?.as_i64()?,
@@ -108,6 +134,22 @@ fn forecast(lat: f64, lon: f64, name: &str, fahrenheit: bool) -> Option<Reading>
         high: daily.get("temperature_2m_max")?.get(0)?.as_f64()?,
         low: daily.get("temperature_2m_min")?.get(0)?.as_f64()?,
     })
+}
+
+/// `"2026-12-04"` → `"Fri"`.
+fn weekday_short(date: &str) -> Option<&'static str> {
+    let mut parts = date.splitn(3, '-').map(|p| p.parse::<i32>().ok());
+    let (mut y, m, d) = (parts.next()??, parts.next()??, parts.next()??);
+    // Sakamoto's method; 0 = Sunday
+    const T: [i32; 12] = [0, 3, 2, 5, 0, 3, 5, 1, 4, 6, 2, 4];
+    if !(1..=12).contains(&m) {
+        return None;
+    }
+    if m < 3 {
+        y -= 1;
+    }
+    let w = (y + y / 4 - y / 100 + y / 400 + T[(m - 1) as usize] + d).rem_euclid(7);
+    Some(["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][w as usize])
 }
 
 fn describe(code: i64) -> &'static str {
@@ -141,6 +183,23 @@ impl Provider for Weather {
                 put("desc", describe(r.code).into());
                 put("hilo", format!("H {}°  L {}°", r.high.round() as i64, r.low.round() as i64));
                 put("icon", weather_icon(r.code, r.day, &self.style));
+                let degrees = |v: f64| if v.is_nan() { "--".to_string() } else { format!("{}°", v.round() as i64) };
+                put("feels", format!("Feels like {}", degrees(r.feels)));
+                put(
+                    "humidity",
+                    if r.humidity.is_nan() { "--".into() } else { format!("{}%", r.humidity.round() as i64) },
+                );
+                put(
+                    "wind",
+                    if r.wind.is_nan() { "--".into() } else { format!("{} {}", r.wind.round() as i64, self.wind_unit) },
+                );
+                for (i, (name, code, high, low)) in r.days.iter().enumerate() {
+                    let n = i + 1;
+                    put(&format!("d{n}.name"), (*name).into());
+                    put(&format!("d{n}.icon"), weather_icon(*code, true, &self.style));
+                    put(&format!("d{n}.hi"), degrees(*high));
+                    put(&format!("d{n}.lo"), degrees(*low));
+                }
             }
             None => {
                 let (city, desc) = if self.city.is_empty() {
@@ -154,6 +213,15 @@ impl Provider for Weather {
                 put("desc", desc.into());
                 put("hilo", String::new());
                 put("icon", weather_icon(2, true, &self.style));
+                for k in ["feels", "humidity", "wind"] {
+                    put(k, String::new());
+                }
+                for n in 1..=DAYS_AHEAD {
+                    put(&format!("d{n}.name"), String::new());
+                    put(&format!("d{n}.icon"), String::new());
+                    put(&format!("d{n}.hi"), String::new());
+                    put(&format!("d{n}.lo"), String::new());
+                }
             }
         }
     }
@@ -218,5 +286,18 @@ pub fn weather_icon(code: i64, day: bool, st: &Style) -> String {
             cloud(-6.0)
         ),
         _ => cloud(0.0),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::weekday_short;
+
+    #[test]
+    fn weekdays() {
+        assert_eq!(weekday_short("2026-12-04"), Some("Fri"));
+        assert_eq!(weekday_short("2024-02-29"), Some("Thu"));
+        assert_eq!(weekday_short("2000-01-01"), Some("Sat"));
+        assert_eq!(weekday_short("nonsense"), None);
     }
 }
