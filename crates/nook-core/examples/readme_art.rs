@@ -20,7 +20,7 @@ use nook_core::{Values, widget};
 /// Apps on the showcase dock, in order; the first three show a running dot.
 const DOCK_APPS: &[&str] =
     &["explorer", "firefox", "code", "windowsterminal", "spotify", "discord", "obsidian", "figma", "steam"];
-const THEMES: &[&str] = &["cozy", "midnight-cocoa", "matcha", "sakura", "frost"];
+const THEMES: &[&str] = &["cozy", "midnight-cocoa", "inkwell", "matcha", "sakura", "frost"];
 
 fn root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")
@@ -71,9 +71,11 @@ impl Palette {
         &self.vars[&format!("color.{k}")]
     }
 
+    /// `path` is `<theme>/icons/<name>`; icons a theme doesn't have come from cozy, as in the app.
     fn icon(&self, path: &str) -> String {
+        let inside = path.split_once('/').map_or(path, |(_, rest)| rest);
         let src = std::fs::read_to_string(root().join(format!("themes/{path}.svg")))
-            .or_else(|_| std::fs::read_to_string(root().join(format!("themes/cozy/{path}.svg"))))
+            .or_else(|_| std::fs::read_to_string(root().join(format!("themes/cozy/{inside}.svg"))))
             .unwrap_or_default();
         template::render(&src, &self.vars)
     }
@@ -250,7 +252,7 @@ fn banner(p: &Palette) -> String {
 <text x="466" y="160" font-family="Patrick Hand" font-size="104" fill="{ink}">Pip's Nook</text>
 <text x="470" y="238" font-family="Nunito" font-weight="800" font-size="26" fill="{ink}" opacity=".72">A cozy, open customization ecosystem for Windows</text>
 {dots}
-<text x="650" y="290" font-family="Nunito" font-weight="800" font-size="20" fill="{ink}" opacity=".5">dock · widgets · themes · icons · cursors</text>
+<text x="690" y="290" font-family="Nunito" font-weight="800" font-size="20" fill="{ink}" opacity=".5">dock · widgets · themes · icons · cursors</text>
 <g fill="{accent}" stroke="{ink}" stroke-width="2.5" stroke-linejoin="round">
   <path d="M1130 86 l7 15 16 2 -12 11 3 16 -14 -8 -14 8 3 -16 -12 -11 16 -2 z"/>
   <path d="M1196 150 l4 9 10 1 -7 7 2 10 -9 -5 -9 5 2 -10 -7 -7 10 -1 z" transform="translate(-10 0)"/>

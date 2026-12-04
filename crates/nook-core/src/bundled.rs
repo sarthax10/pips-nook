@@ -118,6 +118,7 @@ const FILES: &[(&str, &[u8])] = bundle![
     "themes/matcha/theme.toml",
     "themes/sakura/theme.toml",
     "themes/frost/theme.toml",
+    "themes/inkwell/theme.toml",
 ];
 
 /// Fonts every theme can use without shipping them.

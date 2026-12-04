@@ -119,7 +119,7 @@ pub struct Parts {
 /// The theme everything falls back to.
 pub const FALLBACK: &str = "cozy";
 /// Themes that ship with Pip's Nook.
-pub const BUILT_IN: &[&str] = &["cozy", "midnight-cocoa", "matcha", "sakura", "frost"];
+pub const BUILT_IN: &[&str] = &["cozy", "midnight-cocoa", "inkwell", "matcha", "sakura", "frost"];
 /// How deep `extends` may go (and a guard against loops).
 const MAX_LINEAGE: usize = 8;
 

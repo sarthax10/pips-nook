@@ -26,7 +26,7 @@ people "rice" their Linux setups, without editing a single config file.
 | 🔎 **Start menu** | Click Start for a menu in your theme: type to search every app (desktop and Store), with settings, lock, restart and shut down. The Windows key still opens Windows' own. |
 | 🧩 **Widgets** | A big centrepiece clock, Now Playing with working buttons, Clock & Weather, Calendar, Greeting, System, System Rings, Daily Quote and Sticky Note, or ones you make. Drag them anywhere; they snap into line and stay where you put them. |
 | 🎛️ **Settings app** | Every option in one place, on frosted glass with Mac-style window buttons. Live previews; changes apply as you make them. |
-| 🎨 **Themes** | Cozy, Midnight Cocoa, Matcha, Sakura and Frost: colours, fonts, glass and icons for the dock, widgets and menus. |
+| 🎨 **Themes** | Cozy, Midnight Cocoa, Inkwell, Matcha, Sakura and Frost: colours, fonts, glass and icons for the dock, widgets and menus. |
 | 🖼️ **Icon packs** | Over 50 hand-drawn app icons that recolour with the theme. Give any app a new icon by dropping in an SVG named after it. |
 | 🖱️ **Cursor packs** | Pointers to match your theme, one click to apply and one to undo. |
 
@@ -39,7 +39,7 @@ neighbours (or to a grid, if you like); hold <kbd>Alt</kbd> to place it freely. 
 
 ## Themes
 
-<img src="assets/readme/themes.png" alt="Cozy, Midnight Cocoa, Matcha, Sakura and Frost" width="100%">
+<img src="assets/readme/themes.png" alt="Cozy, Midnight Cocoa, Inkwell, Matcha, Sakura and Frost" width="100%">
 
 Everything recolours: the dock, widgets, menus and every icon below. To make your own, open
 **Settings → Themes → Make your own**: pick colours, fonts and the dock's look, and borrow icons or

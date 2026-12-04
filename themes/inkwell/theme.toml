@@ -1,0 +1,17 @@
+name = "Inkwell"
+author = "Pip's Nook"
+description = "Near-black glass with cream outlines and mustard highlights. Matches the Pip's Nook Dark VS Code theme."
+
+[colors]
+ink = "#E6E1D6"
+cream = "#151A22"
+accent = "#E0A85A"
+glass = "#0B0E14"
+leaf = "#A9BD8E"
+shade = "#1C212B"
+accent_dark = "#B9852E"
+
+[dock]
+glass_opacity = 0.62
+blur = 8
+outline = 2.0

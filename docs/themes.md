@@ -82,7 +82,7 @@ cursors = "cozy"
 Every line is optional. People can still adjust size, magnify and glass in **Settings → Dock**; your
 values are the starting point.
 
-Built-in themes (cozy, midnight-cocoa, matcha, sakura, frost) are updated with new versions of Pip's
+Built-in themes (cozy, midnight-cocoa, inkwell, matcha, sakura, frost) are updated with new versions of Pip's
 Nook, so customise a copy (**Customise a copy** in Settings) rather than editing them.
 
 ## Icons

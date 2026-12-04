@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Inkwell** theme: near-black glass, cream outlines, mustard highlights
+
 - **Start menu** in the theme: search every app as you type, Pip's Nook settings, Windows Start, lock, restart and shut down (restart and shut down ask for a second click)
 - **Themes are modular**: `extends` builds on another theme, `[parts]` borrows another theme's dock icons, app icons or cursors, and single SVGs override single icons
 - **Theme maker** in Settings → Themes: colours, fonts, dock look and borrowed parts, live, with no files to edit; `pips-nook new-theme <name> [base]`
