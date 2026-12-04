@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The settings app takes the selected theme's colours (dark glass for dark themes) and shows more of the frosted glass
+
 - **Inkwell** theme: near-black glass, cream outlines, mustard highlights
 
 - **Start menu** in the theme: search every app as you type, Pip's Nook settings, Windows Start, lock, restart and shut down (restart and shut down ask for a second click)

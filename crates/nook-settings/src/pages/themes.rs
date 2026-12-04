@@ -40,7 +40,7 @@ pub fn show(app: &mut Settings, ui: &mut egui::Ui) {
 
 fn theme_card(app: &mut Settings, ui: &mut egui::Ui, info: &ThemeInfo) {
     let editing = app.editing_theme.as_ref().is_some_and(|(id, _)| *id == info.id);
-    let frame = if editing { style::card().stroke(Stroke::new(2.6, style::ACCENT_DARK)) } else { style::card() };
+    let frame = if editing { style::card().stroke(Stroke::new(2.6, style::accent_dark())) } else { style::card() };
     frame.show(ui, |ui| {
         ui.set_width(ui.available_width());
         if let Some(preview) =
@@ -53,7 +53,7 @@ fn theme_card(app: &mut Settings, ui: &mut egui::Ui, info: &ThemeInfo) {
         ui.horizontal(|ui| {
             for colour in info.swatches {
                 let (rect, _) = ui.allocate_exact_size(Vec2::splat(30.0), egui::Sense::hover());
-                ui.painter().circle(rect.center(), 13.0, style::rgb(colour), Stroke::new(1.8, style::INK));
+                ui.painter().circle(rect.center(), 13.0, style::rgb(colour), Stroke::new(1.8, style::ink()));
             }
             ui.add_space(10.0);
             ui.vertical(|ui| {

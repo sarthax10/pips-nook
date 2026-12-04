@@ -83,10 +83,12 @@ impl Settings {
         nook_core::bundled::install_defaults();
         let config = Config::load();
         let (widgets, broken_widgets) = widget::discover();
+        let base_theme = Theme::load(&config.theme, &DockSettings::default());
+        style::apply_theme(&cc.egui_ctx, &base_theme);
         Self {
             page,
             previews: Previews::new(&config),
-            base_theme: Theme::load(&config.theme, &DockSettings::default()),
+            base_theme,
             config,
             widgets,
             broken_widgets,
@@ -156,6 +158,7 @@ impl Settings {
         if std::mem::take(&mut self.theme_changed) {
             self.previews = Previews::new(&self.config);
             self.base_theme = Theme::load(&self.config.theme, &DockSettings::default());
+            style::apply_theme(ctx, &self.base_theme);
         }
     }
 
@@ -176,9 +179,10 @@ impl Settings {
         for page in Page::ALL {
             let selected = self.page == page;
             let text = RichText::new(page.title()).size(16.0);
+            let text = if selected { text.color(style::on_accent()) } else { text };
             let button = egui::Button::new(text)
-                .fill(if selected { style::ACCENT } else { egui::Color32::TRANSPARENT })
-                .stroke(if selected { Stroke::new(1.8, style::INK) } else { Stroke::NONE })
+                .fill(if selected { style::accent() } else { egui::Color32::TRANSPARENT })
+                .stroke(if selected { Stroke::new(1.8, style::ink()) } else { Stroke::NONE })
                 .min_size(Vec2::new(ui.available_width() - 12.0, 36.0));
             if ui.add(button).clicked() {
                 self.page = page;
@@ -186,11 +190,12 @@ impl Settings {
         }
         ui.with_layout(egui::Layout::bottom_up(egui::Align::Min), |ui| {
             ui.add_space(16.0);
-            let (dot, text) = if self.shell_running { (style::SAGE, "Running") } else { (style::TERRA, "Not running") };
+            let (dot, text) =
+                if self.shell_running { (style::leaf(), "Running") } else { (style::terra(), "Not running") };
             ui.horizontal(|ui| {
                 ui.add_space(8.0);
                 let (rect, _) = ui.allocate_exact_size(Vec2::splat(12.0), egui::Sense::hover());
-                ui.painter().circle(rect.center(), 5.5, dot, Stroke::new(1.5, style::INK));
+                ui.painter().circle(rect.center(), 5.5, dot, Stroke::new(1.5, style::ink()));
                 ui.label(RichText::new(text).strong());
             });
         });
@@ -217,7 +222,7 @@ impl eframe::App for Settings {
         let logo = self.previews.theme_icon(&ctx, "logo", 64);
         egui::Panel::top("title-bar")
             .exact_size(crate::window::TITLE_BAR_H)
-            .frame(egui::Frame::new().fill(style::chrome_fill()).stroke(Stroke::new(2.0, style::INK)))
+            .frame(egui::Frame::new().fill(style::chrome_fill()).stroke(Stroke::new(2.0, style::ink())))
             .show(ui, |ui| crate::window::title_bar(ui, logo.as_ref(), self.page.title()));
 
         egui::Panel::left("nav")
@@ -226,7 +231,7 @@ impl eframe::App for Settings {
                 egui::Frame::new()
                     .fill(style::chrome_fill())
                     .inner_margin(egui::Margin::symmetric(10, 0))
-                    .stroke(Stroke::new(2.0, style::INK)),
+                    .stroke(Stroke::new(2.0, style::ink())),
             )
             .show(ui, |ui| self.sidebar(ui));
 
@@ -256,8 +261,8 @@ impl eframe::App for Settings {
                 egui::Area::new(egui::Id::unique("notice")).anchor(egui::Align2::CENTER_BOTTOM, [110.0, -24.0]).show(
                     &ctx,
                     |ui| {
-                        style::card().fill(style::ACCENT).show(ui, |ui| {
-                            ui.label(RichText::new(text.as_str()).strong());
+                        style::card().fill(style::accent()).show(ui, |ui| {
+                            ui.label(RichText::new(text.as_str()).strong().color(style::on_accent()));
                         });
                     },
                 );

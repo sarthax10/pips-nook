@@ -1,6 +1,6 @@
 //! Widgets: live previews, switching them on and off, their options, and adding new ones.
 
-use eframe::egui::{self, Color32, RichText, Vec2};
+use eframe::egui::{self, RichText, Vec2};
 use nook_core::bundled::{self, Package as Installed};
 use nook_core::paths;
 use nook_core::theme::parse_hex;
@@ -76,7 +76,8 @@ fn placement(app: &mut Settings, ui: &mut egui::Ui) {
 fn widget_card(app: &mut Settings, ui: &mut egui::Ui, package: &Package) {
     let meta = &package.manifest.widget;
     let enabled = app.config.widget(&package.id).is_some_and(|e| e.enabled);
-    let frame = if enabled { style::card().stroke(egui::Stroke::new(2.6, style::ACCENT_DARK)) } else { style::card() };
+    let frame =
+        if enabled { style::card().stroke(egui::Stroke::new(2.6, style::accent_dark())) } else { style::card() };
     frame.show(ui, |ui| {
         ui.set_width(ui.available_width());
         ui.vertical_centered(|ui| preview(app, ui, package));
@@ -240,7 +241,7 @@ fn add_more(app: &mut Settings, ui: &mut egui::Ui) {
                 }
             }
         });
-        ui.label(RichText::new("How to make widgets: docs/widgets.md in the Pip's Nook repository.").small().color(Color32::from_rgb(0x6B, 0x5A, 0x4C)));
+        ui.label(RichText::new("How to make widgets: docs/widgets.md in the Pip's Nook repository.").small().color(style::ink_soft()));
     });
 }
 

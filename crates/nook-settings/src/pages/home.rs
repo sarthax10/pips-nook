@@ -48,7 +48,7 @@ fn hero(app: &mut Settings, ui: &mut egui::Ui) {
                 ui.label(
                     RichText::new(format!("“{quote}”"))
                         .font(FontId::new(20.0, style::display()))
-                        .color(style::INK_SOFT),
+                        .color(style::ink_soft()),
                 );
             });
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {

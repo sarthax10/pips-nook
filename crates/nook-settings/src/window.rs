@@ -1,13 +1,16 @@
 //! The settings window's frame: Windows 11 acrylic glass behind the whole app, rounded corners,
 //! and our own title bar with Mac-style traffic lights (as in Pip's Rust Sprint).
 
+use std::sync::atomic::{AtomicIsize, Ordering};
+
 use eframe::egui::{self, Color32, CursorIcon, FontId, Pos2, Rect, Sense, Stroke, Vec2, ViewportCommand};
 use raw_window_handle::{HasWindowHandle, RawWindowHandle};
 use windows::Win32::Foundation::HWND;
 use windows::Win32::Graphics::Dwm::{
     DWM_SYSTEMBACKDROP_TYPE, DWM_WINDOW_CORNER_PREFERENCE, DWMSBT_TRANSIENTWINDOW, DWMWA_SYSTEMBACKDROP_TYPE,
-    DWMWA_WINDOW_CORNER_PREFERENCE, DWMWCP_ROUND, DwmSetWindowAttribute,
+    DWMWA_USE_IMMERSIVE_DARK_MODE, DWMWA_WINDOW_CORNER_PREFERENCE, DWMWCP_ROUND, DwmSetWindowAttribute,
 };
+use windows::core::BOOL;
 
 use crate::style;
 
@@ -18,11 +21,33 @@ pub fn glass_supported() -> bool {
     nook_core::system::windows_build() >= 22621
 }
 
+/// The settings window, once known, so the glass can follow light and dark themes.
+static WINDOW: AtomicIsize = AtomicIsize::new(0);
+
+/// Dark glass for dark themes, light glass for light ones.
+pub fn set_dark(dark: bool) {
+    let hwnd = WINDOW.load(Ordering::Relaxed);
+    if hwnd == 0 {
+        return;
+    }
+    let value = BOOL::from(dark);
+    // SAFETY: a documented DWM attribute on our own window, with a correctly sized value.
+    unsafe {
+        let _ = DwmSetWindowAttribute(
+            HWND(hwnd as *mut _),
+            DWMWA_USE_IMMERSIVE_DARK_MODE,
+            (&raw const value).cast(),
+            std::mem::size_of::<BOOL>() as u32,
+        );
+    }
+}
+
 /// Turn on acrylic glass and rounded corners for the window behind `cc`.
 pub fn apply_glass(cc: &eframe::CreationContext<'_>) {
     let Ok(handle) = cc.window_handle() else { return };
     let RawWindowHandle::Win32(win32) = handle.as_raw() else { return };
     let hwnd = HWND(win32.hwnd.get() as *mut _);
+    WINDOW.store(hwnd.0 as isize, Ordering::Relaxed);
     // SAFETY: setting documented DWM attributes on our own window, with correctly sized values.
     unsafe {
         let corners = DWMWCP_ROUND;
@@ -92,7 +117,7 @@ pub fn title_bar(ui: &mut egui::Ui, logo: Option<&egui::TextureHandle>, page: &s
         }
         ui.label(egui::RichText::new("Pip's Nook").font(FontId::new(22.0, style::display())));
         ui.add_space(6.0);
-        ui.label(egui::RichText::new(page).small().color(style::INK_SOFT));
+        ui.label(egui::RichText::new(page).small().color(style::ink_soft()));
     });
 }
 
@@ -109,9 +134,9 @@ fn traffic_lights(ui: &mut egui::Ui, maximised: bool) {
             .on_hover_cursor(CursorIcon::PointingHand);
         let painter = ui.painter();
         // greyed out when the window isn't focused, like on a Mac, unless you point at them
-        let fill = if focused || group_hovered { light.colour() } else { style::SHADE };
+        let fill = if focused || group_hovered { light.colour() } else { style::shade() };
         let fill = if response.is_pointer_button_down_on() { fill.gamma_multiply(0.82) } else { fill };
-        painter.circle(centre, 7.5, fill, Stroke::new(2.0, style::INK));
+        painter.circle(centre, 7.5, fill, Stroke::new(2.0, style::ink()));
         // the inner shadow at the bottom edge
         painter.circle_stroke(centre + Vec2::new(0.0, 0.8), 5.2, Stroke::new(1.0, Color32::from_black_alpha(28)));
         if group_hovered {
@@ -175,7 +200,7 @@ pub fn resize_grip(ctx: &egui::Context) {
                 let o = 4.0 + i as f32 * 4.0;
                 p.line_segment(
                     [rect.max - Vec2::new(o, 3.0), rect.max - Vec2::new(3.0, o)],
-                    Stroke::new(1.5, style::INK_SOFT),
+                    Stroke::new(1.5, style::ink_soft()),
                 );
             }
         },
