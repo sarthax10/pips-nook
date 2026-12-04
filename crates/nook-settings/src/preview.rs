@@ -61,6 +61,11 @@ impl Previews {
         previews
     }
 
+    /// The live values previews are drawn with (time, system, calendar, quote, sample weather).
+    pub fn values(&self) -> &Values {
+        &self.values
+    }
+
     pub fn refresh_values(&mut self, config: &Config) {
         let mut v = self.theme.vars.clone();
         self.live.update(&mut v);

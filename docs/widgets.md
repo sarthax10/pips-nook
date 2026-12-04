@@ -22,7 +22,7 @@ version = "1.0.0"
 description = "What it shows."
 size = [260, 120]        # card size in px at 100% scaling; match the SVG's viewBox
 refresh = 1              # seconds between redraws (0.5 to 3600)
-providers = ["time"]     # data it uses: time, system, weather (see below)
+providers = ["time"]     # data it uses: time, system, weather, calendar, quote (see below)
 
 [style]
 glass = true             # draw the theme's frosted-glass card behind the SVG
@@ -82,6 +82,7 @@ Unknown names render as nothing, so a typo can't break the widget.
 | `{{time.ampm}}` / `{{time.seconds}}` | `PM` / `07` |
 | `{{date.weekday}}` `{{date.day}}` `{{date.month}}` `{{date.year}}` | `Thursday` `3` `December` `2026` |
 | `{{date.short}}` / `{{date.long}}` | `THU 3` / `Thursday · 3 December` |
+| `{{time.greeting}}` | `Good morning`, `Good afternoon`, `Good evening`, `Good night` |
 
 ### `system`
 
@@ -90,6 +91,8 @@ Unknown names render as nothing, so a typo can't break the widget.
 | `{{system.cpu}}` / `{{system.memory}}` | `12` (percent) |
 | `{{system.cpu_frac}}` / `{{system.memory_frac}}` | `0.120`, for bars: `transform="scale({{system.cpu_frac}} 1)"` |
 | `{{system.battery}}` / `{{system.battery_frac}}` | `84% ⚡` or `plugged in` / `0.840` |
+| `{{system.battery_level}}` | `84` (always a number; 100 without a battery) |
+| `{{system.cpu_ring}}` `{{system.memory_ring}}` `{{system.battery_level_ring}}` | a ready-made `stroke-dasharray` for a ring with **radius 30**: `<circle r="30" stroke-dasharray="{{system.cpu_ring}}" transform="rotate(-90 cx cy)"/>` |
 
 ### `weather`
 
@@ -100,6 +103,22 @@ Uses the city from **Settings → Location**; nothing is fetched without one.
 | `{{weather.ok}}` | `true` once a reading has arrived |
 | `{{weather.city}}` `{{weather.temp}}` `{{weather.desc}}` `{{weather.hilo}}` | `Lisbon` `21°` `Partly cloudy` `H 24°  L 15°` |
 | `{{weather.icon}}` | a drawn 64×64 weather picture in the theme's colours; place it with `<g transform="…">` |
+
+### `calendar`
+
+| Placeholder | Example |
+|---|---|
+| `{{calendar.title}}` / `{{calendar.month}}` | `December 2026` / `December` |
+| `{{calendar.grid}}` | this month drawn as a 196×196 grid (weekdays, Monday first, today circled) in the theme's colours; place it with `<g transform="translate(x y)">` |
+
+### `quote`
+
+A short, kind line that changes every day. Works offline.
+
+| Placeholder | Example |
+|---|---|
+| `{{quote.text}}` | `Water the plants, water yourself.` |
+| `{{quote.line1}}` / `{{quote.line2}}` | the same, split over two lines of about 30 characters |
 
 ## Rules for shared widgets
 

@@ -71,18 +71,49 @@ pub const FONTS: &[&[u8]] = &[
     include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"), "/../../assets/fonts/PatrickHand-Regular.ttf")),
 ];
 
-/// Copy the built-in theme and widgets into the data folder, skipping files that already exist.
+/// A stable fingerprint of a file's bytes (FNV-1a), to tell whether the user has edited it.
+fn fingerprint(bytes: &[u8]) -> u64 {
+    bytes.iter().fold(0xcbf2_9ce4_8422_2325, |h, &b| (h ^ u64::from(b)).wrapping_mul(0x0000_0100_0000_01b3))
+}
+
+/// Remembers what each built-in file looked like when we last wrote it.
+fn ledger_file() -> std::path::PathBuf {
+    paths::data_dir().join(".built-in-files.json")
+}
+
+/// Copy the built-in themes and widgets into the data folder.
+///
+/// New files are added. A file the user hasn't changed since we wrote it is updated to the
+/// version in this exe; a file they've edited is left alone.
 pub fn install_defaults() {
     let root = paths::data_dir();
+    let mut ledger: std::collections::BTreeMap<String, u64> =
+        std::fs::read_to_string(ledger_file()).ok().and_then(|t| serde_json::from_str(&t).ok()).unwrap_or_default();
     for (rel, bytes) in FILES {
         let dest = root.join(rel);
-        if dest.exists() {
-            continue;
+        let new = fingerprint(bytes);
+        let write = match std::fs::read(&dest) {
+            Err(_) => true,
+            Ok(current) => {
+                let current = fingerprint(&current);
+                current != new && ledger.get(*rel) == Some(&current)
+            }
+        };
+        if write {
+            if let Some(parent) = dest.parent() {
+                let _ = std::fs::create_dir_all(parent);
+            }
+            if std::fs::write(&dest, bytes).is_err() {
+                continue;
+            }
         }
-        if let Some(parent) = dest.parent() {
-            let _ = std::fs::create_dir_all(parent);
+        // only files that match what we ship are ours to update later
+        if std::fs::read(&dest).is_ok_and(|b| fingerprint(&b) == new) {
+            ledger.insert(rel.to_string(), new);
         }
-        let _ = std::fs::write(dest, bytes);
+    }
+    if let Ok(json) = serde_json::to_string_pretty(&ledger) {
+        let _ = std::fs::write(ledger_file(), json);
     }
 }
 

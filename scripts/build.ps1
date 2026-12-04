@@ -7,6 +7,7 @@ if ($env:CARGO_HOME) { $env:RUSTFLAGS += " --remap-path-prefix=$($env:CARGO_HOME
 Push-Location $root
 try {
     cargo build --release -p pips-nook @args
+    if ($LASTEXITCODE -ne 0) { Write-Host "Build failed. Is Pip's Nook (or its settings window) still open?" }
     exit $LASTEXITCODE
 } finally {
     Pop-Location

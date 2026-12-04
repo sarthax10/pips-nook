@@ -16,6 +16,7 @@ pub const CREAM: Color32 = Color32::from_rgb(0xFB, 0xF3, 0xE2);
 pub const SHADE: Color32 = Color32::from_rgb(0xE9, 0xDA, 0xBD);
 pub const ACCENT: Color32 = Color32::from_rgb(0xD9, 0xA4, 0x41);
 pub const TERRA: Color32 = Color32::from_rgb(0xD0, 0x71, 0x4A);
+pub const ACCENT_DARK: Color32 = Color32::from_rgb(0xB9, 0x85, 0x2E);
 pub const SAGE: Color32 = Color32::from_rgb(0x8E, 0xA4, 0x7A);
 
 /// Whether the window has Windows' acrylic glass behind it. When it does, the page, sidebar and
@@ -47,6 +48,11 @@ pub fn chrome_fill() -> Color32 {
 /// Cards on a page.
 pub fn card_fill() -> Color32 {
     glassy(CREAM, 205)
+}
+
+/// A warm highlighted card (the hello on Home).
+pub fn accent_fill() -> Color32 {
+    glassy(Color32::from_rgb(0xF2, 0xD2, 0x8E), 215)
 }
 
 /// Cards that sit back a little (tips, "add more").

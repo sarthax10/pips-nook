@@ -6,9 +6,8 @@ use raw_window_handle::{HasWindowHandle, RawWindowHandle};
 use windows::Win32::Foundation::HWND;
 use windows::Win32::Graphics::Dwm::{
     DWM_SYSTEMBACKDROP_TYPE, DWM_WINDOW_CORNER_PREFERENCE, DWMSBT_TRANSIENTWINDOW, DWMWA_SYSTEMBACKDROP_TYPE,
-    DWMWA_WINDOW_CORNER_PREFERENCE, DWMWCP_ROUND, DwmExtendFrameIntoClientArea, DwmSetWindowAttribute,
+    DWMWA_WINDOW_CORNER_PREFERENCE, DWMWCP_ROUND, DwmSetWindowAttribute,
 };
-use windows::Win32::UI::Controls::MARGINS;
 
 use crate::style;
 
@@ -41,8 +40,6 @@ pub fn apply_glass(cc: &eframe::CreationContext<'_>) {
                 (&raw const backdrop).cast(),
                 std::mem::size_of::<DWM_SYSTEMBACKDROP_TYPE>() as u32,
             );
-            let margins = MARGINS { cxLeftWidth: -1, cxRightWidth: -1, cyTopHeight: -1, cyBottomHeight: -1 };
-            let _ = DwmExtendFrameIntoClientArea(hwnd, &margins);
         }
     }
 }

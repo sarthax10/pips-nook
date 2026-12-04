@@ -24,9 +24,9 @@ people "rice" their Linux setups, without editing a single config file.
 | | |
 |---|---|
 | **Dock** | Replaces the taskbar. Pinned and open apps with running dots, icons that grow under the mouse, drag to reorder, Downloads, Recycle Bin, quick settings and a clock. Steps aside for full-screen games and videos. |
-| **Widgets** | Cards on your desktop: Clock & Weather, System, Sticky Note, or ones you make. Drag them anywhere. |
-| **Settings app** | Every option in one place, in the Nook's own style, with live previews. Changes apply as you make them. |
-| **Themes** | Colours, fonts, glass and icons for the dock, widgets and menus. |
+| **Widgets** | Clock & Weather, Calendar, Greeting, System, System Rings, Daily Quote and Sticky Note, or ones you make. Drag them anywhere. |
+| **Settings app** | Every option in one place, on frosted glass with Mac-style window buttons. Live previews; changes apply as you make them. |
+| **Themes** | Cozy, Midnight Cocoa, Matcha, Sakura and Frost: colours, fonts, glass and icons for the dock, widgets and menus. |
 | **Icon packs** | Give any app a new dock icon by dropping in an SVG named after it. |
 | **Cursor packs** | Pointers to match your theme, one click to apply and one to undo. |
 

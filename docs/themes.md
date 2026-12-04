@@ -11,7 +11,8 @@ themes\my-theme\
 └─ fonts\        .ttf / .otf files the theme uses (optional)
 ```
 
-The easiest start is to copy `cozy` and change it.
+A theme can be just a `theme.toml`: any icon or app icon it doesn't include comes from `cozy`,
+recoloured with the theme's colours. Midnight Cocoa, Matcha, Sakura and Frost are made that way.
 
 ## theme.toml
 
@@ -25,7 +26,9 @@ ink = "#33261E"       # outlines, text, dots
 cream = "#FBF3E2"     # light fills, menu background
 accent = "#D9A441"    # active app, highlights
 glass = "#F6EBD6"     # tint washed over the frosted glass
-# extra colours are allowed, e.g. leaf = "#8EA47A", and usable as {{color.leaf}}
+leaf = "#8EA47A"      # optional: sprouts, memory ring
+# shade and accent_dark are worked out from the colours above unless you set them;
+# any extra colour you add is usable as {{color.<name>}}
 
 [fonts]
 display = "Patrick Hand"   # big text, like the clock
@@ -45,8 +48,10 @@ People can still adjust size, magnify and glass in **Settings → Dock**; your v
 
 ## Icons
 
-Draw on a 64×64 canvas; icons stay sharp at every size and display scaling. Icons may use the theme
-placeholders (`{{color.ink}}`, `{{font.ui}}` …). `icons\clock.svg` also gets the time placeholders
+Draw on a 64×64 canvas; icons stay sharp at every size and display scaling. Use the colour
+placeholders (`{{color.ink}}`, `{{color.cream}}`, `{{color.accent}}`, `{{color.shade}}`, `{{color.accent_dark}}`,
+`{{color.leaf}}`) instead of fixed colours, so other themes can borrow your icons. Icons may also use `{{font.ui}}` and
+`{{font.display}}`. `icons\clock.svg` also gets the time placeholders
 from [widgets.md](widgets.md).
 
 ## Icon packs

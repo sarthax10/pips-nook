@@ -9,17 +9,25 @@ use nook_core::widget::{self, OptionKind, OptionSpec, Package};
 use crate::app::Settings;
 use crate::{folder_picker, style};
 
-/// Previews are drawn at most this wide.
-const PREVIEW_W: f32 = 300.0;
+/// Previews are drawn at most this tall, so the gallery rows line up.
+const PREVIEW_H: f32 = 170.0;
 
 pub fn show(app: &mut Settings, ui: &mut egui::Ui) {
     style::heading(ui, "Widgets");
-    style::hint(ui, "Little cards on your desktop. Drag them anywhere; right-click one for more.");
+    let on = app.widgets.iter().filter(|p| app.config.widget(&p.id).is_some_and(|e| e.enabled)).count();
+    style::hint(
+        ui,
+        &format!("{on} of {} on your desktop. Drag them anywhere; right-click one for more.", app.widgets.len()),
+    );
     ui.add_space(12.0);
 
     let packages = app.widgets.clone();
-    for package in &packages {
-        widget_card(app, ui, package);
+    for pair in packages.chunks(2) {
+        ui.columns(2, |cols| {
+            for (col, package) in cols.iter_mut().zip(pair) {
+                widget_card(app, col, package);
+            }
+        });
         ui.add_space(14.0);
     }
 
@@ -37,39 +45,37 @@ pub fn show(app: &mut Settings, ui: &mut egui::Ui) {
 
 fn widget_card(app: &mut Settings, ui: &mut egui::Ui, package: &Package) {
     let meta = &package.manifest.widget;
-    style::card().show(ui, |ui| {
+    let enabled = app.config.widget(&package.id).is_some_and(|e| e.enabled);
+    let frame = if enabled { style::card().stroke(egui::Stroke::new(2.6, style::ACCENT_DARK)) } else { style::card() };
+    frame.show(ui, |ui| {
         ui.set_width(ui.available_width());
-        ui.horizontal_top(|ui| {
-            preview(app, ui, package);
-            ui.add_space(8.0);
-            ui.vertical(|ui| {
-                // without a fixed width, long labels push the On switch out of the card
-                ui.set_width(ui.available_width());
-                ui.horizontal(|ui| {
-                    style::subheading(ui, &meta.name);
-                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        let entry = app.config.widget_mut(&package.id);
-                        let mut on = entry.enabled;
-                        if ui.add(egui::Checkbox::new(&mut on, RichText::new("On").strong())).changed() {
-                            entry.enabled = on;
-                            app.changed();
-                        }
-                    });
-                });
-                if !meta.author.is_empty() {
-                    style::hint(ui, &format!("by {}  ·  v{}", meta.author, meta.version));
+        ui.vertical_centered(|ui| preview(app, ui, package));
+        ui.add_space(6.0);
+        ui.horizontal(|ui| {
+            style::subheading(ui, &meta.name);
+            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                let mut on = enabled;
+                if ui.add(egui::Checkbox::new(&mut on, RichText::new("On").strong())).changed() {
+                    app.config.widget_mut(&package.id).enabled = on;
+                    app.changed();
                 }
-                if !meta.description.is_empty() {
-                    ui.label(&meta.description);
-                }
-                ui.add_space(4.0);
+            });
+        });
+        if !meta.author.is_empty() {
+            style::hint(ui, &format!("by {}  ·  v{}", meta.author, meta.version));
+        }
+        if !meta.description.is_empty() {
+            ui.label(&meta.description);
+        }
+        egui::CollapsingHeader::new(RichText::new("Options").strong()).id_salt(("options", &package.id)).show(
+            ui,
+            |ui| {
                 for spec in &package.manifest.options {
                     option_control(app, ui, &package.id, spec);
                 }
-                ui.add_space(2.0);
-                ui.horizontal(|ui| {
+                ui.horizontal_wrapped(|ui| {
                     let has_position = app.config.widget(&package.id).is_some_and(|e| e.position.is_some());
-                    if ui.add_enabled(has_position, egui::Button::new("Put it back in its corner")).clicked() {
+                    if ui.add_enabled(has_position, egui::Button::new("Back to its corner")).clicked() {
                         app.config.widget_mut(&package.id).position = None;
                         app.changed();
                     }
@@ -77,18 +83,20 @@ fn widget_card(app: &mut Settings, ui: &mut egui::Ui, package: &Package) {
                         open(&package.dir.to_string_lossy());
                     }
                 });
-            });
-        });
+            },
+        );
     });
 }
 
 fn preview(app: &mut Settings, ui: &mut egui::Ui, package: &Package) {
     let [w, h] = package.manifest.widget.size;
-    let scale = (PREVIEW_W / w).min(1.0);
+    let scale = (PREVIEW_H / h).min((ui.available_width() - 8.0) / w).min(1.0);
     let size = Vec2::new(w * scale, h * scale);
     let pixels = ui.ctx().pixels_per_point() * scale;
     let texture = app.previews.widget(ui.ctx(), package, &app.config, pixels);
-    let (rect, _) = ui.allocate_exact_size(size, egui::Sense::hover());
+    // a fixed-height stage so cards in a row line up
+    let (stage, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), PREVIEW_H), egui::Sense::hover());
+    let rect = egui::Rect::from_center_size(stage.center(), size);
     if package.manifest.style.glass {
         let radius = (package.manifest.style.radius * scale).round() as u8;
         ui.painter().rect(rect, radius, style::SHADE, egui::Stroke::new(1.8, style::INK), egui::StrokeKind::Inside);
