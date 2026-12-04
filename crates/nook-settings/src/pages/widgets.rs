@@ -107,6 +107,7 @@ fn widget_card(app: &mut Settings, ui: &mut egui::Ui, package: &Package) {
                     let has_position = app.config.widget(&package.id).is_some_and(|e| e.position.is_some());
                     if ui.add_enabled(has_position, egui::Button::new("Back to its corner")).clicked() {
                         app.config.widget_mut(&package.id).position = None;
+                        app.reset_positions.insert(package.id.clone());
                         app.changed();
                     }
                     if ui.button("Open its folder").clicked() {
@@ -129,7 +130,8 @@ fn preview(app: &mut Settings, ui: &mut egui::Ui, package: &Package) {
     let rect = egui::Rect::from_center_size(stage.center(), size);
     if package.manifest.style.glass {
         let radius = (package.manifest.style.radius * scale).round() as u8;
-        ui.painter().rect(rect, radius, style::SHADE, egui::Stroke::new(1.8, style::INK), egui::StrokeKind::Inside);
+        let (fill, outline) = app.previews.card_colours();
+        ui.painter().rect(rect, radius, fill, egui::Stroke::new(1.8, outline), egui::StrokeKind::Inside);
     }
     if let Some(texture) = texture {
         egui::Image::new(&texture).fit_to_exact_size(size).paint_at(ui, rect);

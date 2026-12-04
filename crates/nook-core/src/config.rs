@@ -112,13 +112,17 @@ impl Config {
 
     /// Save, keeping widget positions from the file: the shell owns those (they change when a widget
     /// is dragged), so a settings window that has been open for a while can't put widgets back.
-    pub fn save_keeping_positions(&mut self) -> std::io::Result<()> {
+    /// `reset` lists widgets the user just put back in their corner, whose positions are cleared.
+    pub fn save_keeping_positions(&mut self, reset: &[String]) -> std::io::Result<()> {
         if let Ok(on_disk) = std::fs::read_to_string(paths::config_file()) {
             if let Ok(on_disk) = toml::from_str::<Config>(&on_disk) {
                 for entry in &mut self.widgets {
                     entry.position = on_disk.widget(&entry.id).and_then(|w| w.position);
                 }
             }
+        }
+        for entry in self.widgets.iter_mut().filter(|e| reset.contains(&e.id)) {
+            entry.position = None;
         }
         self.save()
     }

@@ -52,7 +52,7 @@ fn hero(app: &mut Settings, ui: &mut egui::Ui) {
                 );
             });
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                if let Some(logo) = app.previews.theme_icon(ui.ctx(), "start", 192) {
+                if let Some(logo) = app.previews.theme_icon(ui.ctx(), "logo", 192) {
                     ui.add(egui::Image::new(&logo).fit_to_exact_size(Vec2::splat(96.0)));
                 }
             });
@@ -150,11 +150,12 @@ fn desktop_widgets(app: &mut Settings, ui: &mut egui::Ui) {
                     let (rect, _) = ui.allocate_exact_size(size, egui::Sense::hover());
                     if package.manifest.style.glass {
                         let radius = (package.manifest.style.radius * scale).round() as u8;
+                        let (fill, outline) = app.previews.card_colours();
                         ui.painter().rect(
                             rect,
                             radius,
-                            style::card_fill(),
-                            egui::Stroke::new(1.6, style::INK),
+                            fill,
+                            egui::Stroke::new(1.6, outline),
                             egui::StrokeKind::Inside,
                         );
                     }

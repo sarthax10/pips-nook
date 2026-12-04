@@ -217,7 +217,7 @@ impl Dock {
     fn activate(&mut self, index: usize, middle_click: bool) {
         let Some(item) = self.item_index(index).cloned() else { return };
         match item.action {
-            Action::Start => apps::press_start(),
+            Action::Start => crate::start_menu::toggle(),
             Action::Downloads => apps::open(&self.downloads),
             Action::RecycleBin => apps::open_recycle_bin(),
             Action::QuickSettings => apps::open_quick_settings(),

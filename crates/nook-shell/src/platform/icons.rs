@@ -96,7 +96,7 @@ pub fn file_icon(path: &str) -> Option<Image> {
 }
 
 /// Icon of a Store app (Photos, Notepad…) through its app ID.
-fn app_id_icon(app_id: &str) -> Option<Image> {
+pub(crate) fn apps_folder_icon(app_id: &str) -> Option<Image> {
     let p = wide(&format!("shell:AppsFolder\\{app_id}"));
     // SAFETY: `p` outlives the call; the bitmap from GetImage is deleted after copying.
     unsafe {
@@ -154,7 +154,7 @@ pub fn display_name(exe: &str) -> String {
 
 /// Icon for a running program: Store apps get their package icon, others their file icon.
 pub fn program_icon(exe: &str) -> Option<Image> {
-    store_app_id(exe).and_then(|id| app_id_icon(&id)).or_else(|| file_icon(exe))
+    store_app_id(exe).and_then(|id| apps_folder_icon(&id)).or_else(|| file_icon(exe))
 }
 
 fn description(exe: &str) -> String {

@@ -1,8 +1,8 @@
 //! Cursors: apply a theme's cursor pack, or go back to the cursors you had.
 
 use eframe::egui::{self, RichText};
-use nook_core::paths;
 use nook_core::system::cursors;
+use nook_core::theme as themes;
 
 use crate::app::Settings;
 use crate::style;
@@ -35,7 +35,7 @@ pub fn show(app: &mut Settings, ui: &mut egui::Ui) {
                     if active.as_deref() == Some(theme.id.as_str()) {
                         ui.label(RichText::new("In use").strong());
                     } else if style::primary_button(ui, "Use these cursors").clicked() {
-                        let dir = paths::themes_dir().join(&theme.id).join("cursors");
+                        let dir = themes::cursor_dir(&theme.id).unwrap_or_default();
                         match cursors::apply(&dir, &theme.id) {
                             Ok(n) => app.notify(format!("Applied {n} cursors.")),
                             Err(e) => app.notify(format!("Couldn't apply them: {e}")),

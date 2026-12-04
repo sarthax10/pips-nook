@@ -1,4 +1,4 @@
-//! The part of Pip's Nook that lives on the desktop: the dock, the widgets and their menus.
+//! The part of Pip's Nook that lives on the desktop: the dock, the widgets, their menus and the Start menu.
 //!
 //! Everything runs on one thread with a normal Win32 message loop. Windows are "layered" (drawn
 //! from our own pixels with per-pixel transparency) and only redraw when something changes.
@@ -9,6 +9,7 @@ mod draw;
 mod menu;
 mod pins;
 mod platform;
+mod start_menu;
 mod surface;
 mod widgets;
 

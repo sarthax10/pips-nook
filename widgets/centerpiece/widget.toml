@@ -2,7 +2,7 @@
 name = "Centerpiece"
 author = "Pip's Nook"
 version = "1.0.0"
-description = "A big Rainmeter-style clock for the middle of your desktop, with the date, the weather and the next three days."
+description = "A big clock for the middle of your desktop, with the date, the weather and the next three days."
 size = [640, 330]
 refresh = 1
 providers = ["time", "weather"]

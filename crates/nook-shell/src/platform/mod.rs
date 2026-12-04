@@ -3,6 +3,7 @@
 pub mod apps;
 pub mod icons;
 pub mod screen;
+pub mod start;
 pub mod taskbar;
 
 use std::ffi::c_void;

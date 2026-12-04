@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <!-- Dock clock tile. {{time.hm}} and {{date.short}} are filled in by Windowsill. -->
+  <!-- Dock clock tile. {{time.hm}} and {{date.short}} are filled in by Pip's Nook. -->
   <rect x="5" y="5" width="54" height="54" rx="15" fill="{{color.cream}}" stroke="{{color.ink}}" stroke-width="3"/>
   <path d="M5 20 L5 18 Q5 5 18 5 L46 5 Q59 5 59 18 L59 20 Z" fill="{{color.accent}}"/>
   <path d="M5 20 L59 20" stroke="{{color.ink}}" stroke-width="2.6"/>

@@ -1,6 +1,6 @@
-# Cozy: warm cream, ink outlines, mustard accents. The default Windowsill theme.
+# Cozy: warm cream, ink outlines, mustard accents. The default Pip's Nook theme.
 name = "Cozy"
-author = "Windowsill"
+author = "Pip's Nook"
 description = "Warm cream glass, hand-drawn ink outlines and mustard accents."
 
 [colors]
@@ -10,7 +10,7 @@ accent = "#D9A441"   # highlights (active app, clock header)
 glass = "#F6EBD6"    # tint washed over the frosted glass
 
 [fonts]
-# Fonts are looked up in this theme's fonts/ folder, then Windowsill's built-in fonts, then Windows.
+# Fonts are looked up in this theme's fonts/ folder, then Pip's Nook's built-in fonts, then Windows.
 display = "Patrick Hand"
 ui = "Nunito"
 

@@ -1,18 +1,47 @@
 # Themes, icon packs and cursor packs
 
-A theme is a folder in `%APPDATA%\PipsNook\themes\`. Pick one in **Settings → Themes**.
+The easiest way to make a theme is **Settings → Themes → Make your own**: pick a theme to start
+from, then change colours, fonts, the dock's look, and whose icons and cursors to use. Changes show
+on your desktop as you make them. Or from the command line: `pips-nook new-theme "Night Garden" midnight-cocoa`.
+
+## How themes fit together
+
+A theme is a folder in `%APPDATA%\PipsNook\themes\`. Themes are made of parts, and each part is optional:
 
 ```text
 themes\my-theme\
-├─ theme.toml    colours, fonts, dock style
-├─ icons\        start.svg, bin_empty.svg, bin_full.svg, quick.svg, clock.svg
-├─ apps\         icons for programs: code.svg, discord.svg, explorer.svg …
-├─ cursors\      Arrow.cur, Wait.ani, Hand.cur … (optional)
-└─ fonts\        .ttf / .otf files the theme uses (optional)
+├─ theme.toml    name, the theme it builds on, colours, fonts, dock style, borrowed parts
+├─ icons\        dock icons: start, downloads, bin_empty, bin_full, quick, clock
+├─ apps\         app icons: code.svg, discord.svg, explorer.svg …
+├─ cursors\      Arrow.cur, Wait.ani, Hand.cur …
+└─ fonts\        .ttf / .otf files the theme uses
 ```
 
-A theme can be just a `theme.toml`: any icon or app icon it doesn't include comes from `cozy`,
-recoloured with the theme's colours. Midnight Cocoa, Matcha, Sakura and Frost are made that way.
+- **Build on another theme.** `extends = "matcha"` starts from Matcha; your theme only says what it
+  changes. Anything nobody sets comes from `cozy`. A theme can extend a theme that extends another.
+- **Borrow whole parts.** `[parts]` takes another theme's dock icons, app icons or cursors as they are,
+  so someone can share just an icon pack and anyone can use it with their own colours.
+- **Override single files.** An SVG in your `icons\` or `apps\` replaces just that one icon.
+
+Lookups go: your theme's own files → borrowed parts → the themes it builds on → cozy. Every icon is
+drawn in *your* theme's colours, wherever it came from.
+
+So all of these are complete themes:
+
+```toml
+# a colour swap of Matcha
+extends = "matcha"
+[colors]
+accent = "#C77DFF"
+```
+
+```toml
+# Frost's colours with Sakura's cursors and a friend's icon pack
+extends = "frost"
+[parts]
+cursors = "sakura"
+apps = "pastel-icons"
+```
 
 ## theme.toml
 
@@ -20,13 +49,14 @@ recoloured with the theme's colours. Midnight Cocoa, Matcha, Sakura and Frost ar
 name = "My Theme"
 author = "you"
 description = "One line about it."
+extends = "cozy"          # the theme to start from
 
 [colors]
 ink = "#33261E"       # outlines, text, dots
 cream = "#FBF3E2"     # light fills, menu background
 accent = "#D9A441"    # active app, highlights
 glass = "#F6EBD6"     # tint washed over the frosted glass
-leaf = "#8EA47A"      # optional: sprouts, memory ring
+leaf = "#8EA47A"      # sprouts, memory ring
 # shade and accent_dark are worked out from the colours above unless you set them;
 # any extra colour you add is usable as {{color.<name>}}
 
@@ -42,13 +72,22 @@ glass_opacity = 0.18  # 0 = clear glass, 1 = solid tint
 blur = 7
 outline = 2.5         # 0 = no outline
 stitch = true         # dashed inner edge
+
+[parts]               # take these from another theme, by folder name
+icons = "cozy"
+apps = "cozy"
+cursors = "cozy"
 ```
 
-People can still adjust size, magnify and glass in **Settings → Dock**; your values are the starting point.
+Every line is optional. People can still adjust size, magnify and glass in **Settings → Dock**; your
+values are the starting point.
+
+Built-in themes (cozy, midnight-cocoa, matcha, sakura, frost) are updated with new versions of Pip's
+Nook, so customise a copy (**Customise a copy** in Settings) rather than editing them.
 
 ## Icons
 
-Draw on a 64×64 canvas; icons stay sharp at every size and display scaling. Use the colour
+Dock icons: `start`, `downloads`, `bin_empty`, `bin_full`, `quick` and `clock`, plus `logo` for the settings app. Draw on a 64×64 canvas; icons stay sharp at every size and display scaling. Use the colour
 placeholders (`{{color.ink}}`, `{{color.cream}}`, `{{color.accent}}`, `{{color.shade}}`, `{{color.accent_dark}}`,
 `{{color.leaf}}`) instead of fixed colours, so other themes can borrow your icons. Icons may also use `{{font.ui}}` and
 `{{font.display}}`. `icons\clock.svg` also gets the time placeholders
@@ -65,7 +104,8 @@ Name the SVG after the program's file, without `.exe`, in lower case:
 | `WindowsTerminal.exe` | `apps\windowsterminal.svg` |
 | `Taskmgr.exe` (Task Manager) | `apps\taskmgr.svg` |
 
-Not sure of the name? Task Manager → Details lists it. Apps without an icon in the theme keep their own.
+Not sure of the name? Task Manager → Details lists it. Apps no theme in the lineage has an icon for
+keep their own. An icon pack is just a theme with an `apps\` folder; others use it with `[parts] apps = "<its folder>"`.
 
 ## Cursor packs
 

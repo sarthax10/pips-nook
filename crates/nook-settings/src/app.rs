@@ -63,6 +63,13 @@ pub struct Settings {
     pub shell_running: bool,
     pub notice: Option<(String, Instant)>,
     pub new_widget_name: String,
+    /// The theme open in the theme maker, and its unsaved `theme.toml`.
+    pub editing_theme: Option<(String, theme::Manifest)>,
+    pub new_theme_name: String,
+    pub new_theme_base: String,
+    theme_file_changed: bool,
+    /// Widgets put back in their corner here; every other position is the shell's to keep.
+    pub reset_positions: std::collections::HashSet<String>,
     changed_at: Option<Instant>,
     theme_changed: bool,
     checked_shell_at: Instant,
@@ -87,6 +94,11 @@ impl Settings {
             shell_running: ipc::shell_running(),
             notice: None,
             new_widget_name: String::new(),
+            editing_theme: None,
+            new_theme_name: String::new(),
+            new_theme_base: theme::FALLBACK.into(),
+            theme_file_changed: false,
+            reset_positions: Default::default(),
             changed_at: None,
             theme_changed: false,
             checked_shell_at: Instant::now(),
@@ -102,6 +114,12 @@ impl Settings {
     pub fn theme_changed(&mut self) {
         self.theme_changed = true;
         self.changed();
+    }
+
+    /// The theme being made was changed; it is written and shown shortly.
+    pub fn theme_file_changed(&mut self) {
+        self.theme_file_changed = true;
+        self.theme_changed();
     }
 
     pub fn notify(&mut self, text: impl Into<String>) {
@@ -121,7 +139,16 @@ impl Settings {
             return;
         }
         self.changed_at = None;
-        if let Err(e) = self.config.save_keeping_positions() {
+        if std::mem::take(&mut self.theme_file_changed) {
+            if let Some((id, manifest)) = &self.editing_theme {
+                if let Err(e) = theme::write_manifest(id, manifest) {
+                    self.notify(format!("Couldn't save the theme: {e}"));
+                }
+            }
+            self.themes = theme::list();
+        }
+        let reset: Vec<String> = self.reset_positions.drain().collect();
+        if let Err(e) = self.config.save_keeping_positions(&reset) {
             self.notify(format!("Couldn't save the settings: {e}"));
             return;
         }
@@ -136,7 +163,7 @@ impl Settings {
         ui.add_space(18.0);
         ui.horizontal(|ui| {
             ui.add_space(6.0);
-            if let Some(logo) = self.previews.theme_icon(ui.ctx(), "start", 88) {
+            if let Some(logo) = self.previews.theme_icon(ui.ctx(), "logo", 88) {
                 ui.add(egui::Image::new(&logo).fit_to_exact_size(Vec2::splat(44.0)));
             }
             ui.vertical(|ui| {
@@ -187,7 +214,7 @@ impl eframe::App for Settings {
         // keep the clock previews and the "running" light honest without spinning
         ctx.request_repaint_after(Duration::from_secs(2));
 
-        let logo = self.previews.theme_icon(&ctx, "start", 64);
+        let logo = self.previews.theme_icon(&ctx, "logo", 64);
         egui::Panel::top("title-bar")
             .exact_size(crate::window::TITLE_BAR_H)
             .frame(egui::Frame::new().fill(style::chrome_fill()).stroke(Stroke::new(2.0, style::INK)))

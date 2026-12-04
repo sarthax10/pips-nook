@@ -34,6 +34,7 @@ shell's hidden window.
 | `dock/` | `items` (what's in it), `view` (layout, animation, drawing), `mod` (window and input) |
 | `widgets` | one window per enabled widget, placement, dragging |
 | `menu` | themed right-click menus |
+| `start_menu` | the Start menu: app search, settings and power |
 | `surface`, `draw` | layered windows, glass, shadows and other drawing |
 | `platform/` | the only place that calls Windows for apps, icons, taskbar and screen capture |
 

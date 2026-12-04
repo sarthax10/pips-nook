@@ -115,6 +115,7 @@ fn start_all() {
     let svg = Rc::new(SvgRenderer::new(&theme));
     let font = theme.vars.get("font.ui").cloned().unwrap_or_default();
     menu::set_look(svg.clone(), theme.style.clone(), font);
+    crate::start_menu::set_look(theme.clone(), svg.clone());
     if config.dock.enabled {
         dock::start(instance, theme.clone(), svg.clone(), config.dock.hide_taskbar);
     }
@@ -123,6 +124,7 @@ fn start_all() {
 
 fn stop_all() {
     menu::close();
+    crate::start_menu::close();
     widgets::stop();
     dock::stop();
 }
@@ -163,6 +165,7 @@ pub fn run(instance: HINSTANCE) {
         dock::register(instance);
         widgets::register(instance);
         menu::register(instance);
+        crate::start_menu::register(instance);
         CreateWindowExW(
             WS_EX_TOOLWINDOW,
             ipc::SHELL_CLASS,

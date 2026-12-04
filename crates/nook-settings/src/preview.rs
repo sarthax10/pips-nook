@@ -62,6 +62,14 @@ impl Previews {
         previews
     }
 
+    /// A widget card's fill and outline in the current theme, so previews of dark themes stay
+    /// readable (light text on a dark card, as on the desktop).
+    pub fn card_colours(&self) -> (egui::Color32, egui::Color32) {
+        let st = &self.theme.style;
+        let fill = nook_core::theme::mix(st.cream, st.glass, 0.35);
+        (crate::style::rgb(fill), crate::style::rgb(st.ink))
+    }
+
     /// The live values previews are drawn with (time, system, calendar, quote, sample weather).
     pub fn values(&self) -> &Values {
         &self.values

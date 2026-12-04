@@ -23,7 +23,8 @@ people "rice" their Linux setups, without editing a single config file.
 | | |
 |---|---|
 | 🪟 **Dock** | Replaces the taskbar. Pinned and open apps with running dots, icons that grow under the mouse, drag to reorder, Downloads, Recycle Bin, quick settings and a clock. Steps aside for full-screen games and videos. |
-| 🧩 **Widgets** | A Rainmeter-style centrepiece, Now Playing with working buttons, Clock & Weather, Calendar, Greeting, System, System Rings, Daily Quote and Sticky Note, or ones you make. Drag them anywhere; they snap into line and stay where you put them. |
+| 🔎 **Start menu** | Click Start for a menu in your theme: type to search every app (desktop and Store), with settings, lock, restart and shut down. The Windows key still opens Windows' own. |
+| 🧩 **Widgets** | A big centrepiece clock, Now Playing with working buttons, Clock & Weather, Calendar, Greeting, System, System Rings, Daily Quote and Sticky Note, or ones you make. Drag them anywhere; they snap into line and stay where you put them. |
 | 🎛️ **Settings app** | Every option in one place, on frosted glass with Mac-style window buttons. Live previews; changes apply as you make them. |
 | 🎨 **Themes** | Cozy, Midnight Cocoa, Matcha, Sakura and Frost: colours, fonts, glass and icons for the dock, widgets and menus. |
 | 🖼️ **Icon packs** | Over 50 hand-drawn app icons that recolour with the theme. Give any app a new icon by dropping in an SVG named after it. |
@@ -40,7 +41,9 @@ neighbours (or to a grid, if you like); hold <kbd>Alt</kbd> to place it freely. 
 
 <img src="assets/readme/themes.png" alt="Cozy, Midnight Cocoa, Matcha, Sakura and Frost" width="100%">
 
-Everything recolours: the dock, widgets, menus and every icon below.
+Everything recolours: the dock, widgets, menus and every icon below. To make your own, open
+**Settings → Themes → Make your own**: pick colours, fonts and the dock's look, and borrow icons or
+cursors from any other theme. No files to edit, though a theme is still just a folder you can share.
 
 <img src="assets/readme/icons.png" alt="The cozy icon set" width="100%">
 
@@ -91,6 +94,7 @@ pips-nook quit | reload
 pips-nook cursors <theme|dir>  apply a cursor pack      pips-nook cursors restore
 pips-nook install <folder>     add a shared theme or widget
 pips-nook new-widget <name>    make a starter widget
+pips-nook new-theme <name> [base]  make a theme that builds on another
 pips-nook autostart on|off
 pips-nook taskbar restore      if the taskbar ever stays hidden
 ```

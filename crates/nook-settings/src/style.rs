@@ -37,27 +37,27 @@ fn glassy(colour: Color32, alpha: u8) -> Color32 {
 
 /// The page background.
 pub fn page_fill() -> Color32 {
-    glassy(PAPER, 150)
+    glassy(PAPER, 228)
 }
 
 /// The sidebar and title bar.
 pub fn chrome_fill() -> Color32 {
-    glassy(SHADE, 120)
+    glassy(SHADE, 222)
 }
 
 /// Cards on a page.
 pub fn card_fill() -> Color32 {
-    glassy(CREAM, 205)
+    glassy(CREAM, 242)
 }
 
 /// A warm highlighted card (the hello on Home).
 pub fn accent_fill() -> Color32 {
-    glassy(Color32::from_rgb(0xF2, 0xD2, 0x8E), 215)
+    glassy(Color32::from_rgb(0xF2, 0xD2, 0x8E), 240)
 }
 
 /// Cards that sit back a little (tips, "add more").
 pub fn quiet_fill() -> Color32 {
-    glassy(SHADE, 170)
+    glassy(SHADE, 232)
 }
 
 /// The hand-lettered font, for headings.

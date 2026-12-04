@@ -26,6 +26,7 @@ Pip's Nook: a cozy, open customization ecosystem for Windows.
   pips-nook cursors <theme|dir>  apply a cursor pack;  pips-nook cursors restore  to undo
   pips-nook install <folder>     add a theme or widget someone shared
   pips-nook new-widget <name>    make a starter widget to edit
+  pips-nook new-theme <name> [base]  make a theme that builds on another (cozy by default)
   pips-nook autostart on|off     start with Windows, or stop
   pips-nook taskbar restore      bring the Windows taskbar back if anything went wrong
   pips-nook folder               open your Pip's Nook folder";
@@ -55,6 +56,17 @@ fn main() {
             Ok(dir) => format!("Created {}. Switch it on in Settings → Widgets, then edit widget.svg.", dir.display()),
             Err(e) => format!("Couldn't create it: {e}"),
         }),
+        ["new-theme", name, rest @ ..] if rest.len() <= 1 => {
+            bundled::install_defaults();
+            let base = rest.first().copied().unwrap_or(nook_core::theme::FALLBACK);
+            say(&match nook_core::theme::create(name, base) {
+                Ok(id) => format!(
+                    "Created {}. Pick it in Settings → Themes and press Customise, or edit theme.toml.",
+                    paths::themes_dir().join(id).display()
+                ),
+                Err(e) => format!("Couldn't create it: {e}"),
+            })
+        }
         ["autostart", state @ ("on" | "off")] => say(&match autostart::set(*state == "on") {
             Ok(()) if *state == "on" => "Pip's Nook will start when you sign in.".into(),
             Ok(()) => "Pip's Nook won't start by itself any more.".into(),
@@ -143,7 +155,7 @@ fn apply_cursors(pack: &str) {
         let name = path.file_name().map_or_else(|| "custom".to_string(), |n| n.to_string_lossy().to_string());
         (path, name)
     } else {
-        (paths::themes_dir().join(pack).join("cursors"), pack.to_string())
+        (nook_core::theme::cursor_dir(pack).unwrap_or_default(), pack.to_string())
     };
     say(&match cursors::apply(&dir, &name) {
         Ok(n) => format!("Applied {n} cursors from \"{name}\". Undo with: pips-nook cursors restore"),

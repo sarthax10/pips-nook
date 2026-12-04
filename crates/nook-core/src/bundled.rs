@@ -22,6 +22,7 @@ const FILES: &[(&str, &[u8])] = bundle![
     "themes/cozy/icons/bin_empty.svg",
     "themes/cozy/icons/bin_full.svg",
     "themes/cozy/icons/downloads.svg",
+    "themes/cozy/icons/logo.svg",
     "themes/cozy/apps/aseprite.svg",
     "themes/cozy/apps/blender.svg",
     "themes/cozy/apps/brave.svg",

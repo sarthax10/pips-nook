@@ -2,7 +2,14 @@
 
 ## Unreleased
 
-- **Centerpiece** widget: a big Rainmeter-style clock with the date, weather and the next three days, straight on the wallpaper
+- **Start menu** in the theme: search every app as you type, Pip's Nook settings, Windows Start, lock, restart and shut down (restart and shut down ask for a second click)
+- **Themes are modular**: `extends` builds on another theme, `[parts]` borrows another theme's dock icons, app icons or cursors, and single SVGs override single icons
+- **Theme maker** in Settings → Themes: colours, fonts, dock look and borrowed parts, live, with no files to edit; `pips-nook new-theme <name> [base]`
+- Settings previews use the theme's card colours, so dark themes stay readable; panels are less see-through
+- The settings app shows the Pip's Nook logo again (themes can restyle it as `icons\logo.svg`)
+- "Back to its corner" works again from the settings app
+
+- **Centerpiece** widget: a big clock with the date, weather and the next three days, straight on the wallpaper
 - **Now Playing** widget: title, artist, cover art and progress from Windows' media controls, with working play/pause and skip buttons
 - Widgets can have buttons (`[[button]]` in `widget.toml`) that run a provider's fixed actions
 - Weather adds feels-like, humidity, wind and a three-day forecast

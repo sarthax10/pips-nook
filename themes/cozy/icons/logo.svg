@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- Pip's Nook mark, in the theme's colours (the settings app's logo) -->
+  <rect x="4" y="4" width="56" height="56" rx="17" fill="{{color.accent}}" stroke="{{color.ink}}" stroke-width="3.5"/>
+  <path d="M19 50 L19 31 A13 13 0 0 1 45 31 L45 50 Z" fill="{{color.cream}}" stroke="{{color.ink}}" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M32 50 L32 40" stroke="{{color.ink}}" stroke-width="3" stroke-linecap="round"/>
+  <path d="M32 41 Q26 40 25 34 Q31 34 32 41 Z M32 41 Q38 40 39 34 Q33 34 32 41 Z" fill="{{color.leaf}}" stroke="{{color.ink}}" stroke-width="2.4" stroke-linejoin="round"/>
+</svg>

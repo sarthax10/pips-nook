@@ -45,5 +45,7 @@ A running release build locks `target\release\pips-nook.exe`; `scripts/dev.ps1` 
   `create` in `providers/mod.rs`; document its values in `docs/widgets.md`.
 - Widget: `widgets/<id>/widget.toml` + `widget.svg`; add both to `bundled.rs`; it's checked by
   `nook-core/tests/shipped_packs.rs`.
+- Theme: prefer `extends` plus only the changes; built-in themes are listed in `theme::BUILT_IN`.
+  The theme maker writes `theme.toml` through `theme::write_manifest`.
 - App icon: `themes/cozy/apps/<exe name, lower case>.svg` on a 64×64 canvas, using
   `{{color.ink}}`/`{{color.cream}}` for outlines and light fills so it recolours with the theme.
