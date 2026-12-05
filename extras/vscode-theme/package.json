@@ -1,0 +1,33 @@
+{
+  "name": "pips-nook-theme",
+  "displayName": "Pip's Nook Dark",
+  "description": "A near-black, low-glare dark theme from Pip's Nook: cream text with mustard, leaf, terra, sakura and frost accents.",
+  "version": "1.0.0",
+  "publisher": "pips-nook",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sarthax10/pips-nook"
+  },
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "dark",
+    "black",
+    "warm",
+    "cozy"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Pip's Nook Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/pips-nook-dark.json"
+      }
+    ]
+  }
+}

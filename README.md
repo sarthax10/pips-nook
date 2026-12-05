@@ -64,6 +64,7 @@ added with **Settings → Widgets → Add a widget from a folder** (or **Themes*
 - [Making widgets](docs/widgets.md): an SVG with `{{placeholders}}` plus a short `widget.toml`. Draw it in any editor.
 - `cargo run -p nook-core --example readme_art` redraws the pictures in this README from the real widgets and icons.
 - [Themes, icon packs and cursor packs](docs/themes.md)
+- [Pip's Nook Dark for VS Code](extras/vscode-theme): a near-black editor theme that matches Inkwell.
 - [Adding a data provider](docs/providers.md) (music, calendar…), for Rust contributors
 - [How it's built](docs/architecture.md)
 
